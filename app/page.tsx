@@ -5,9 +5,12 @@ import { ArrowDown, ArrowRight, ArrowUpRight, Menu, X, Instagram, Mail } from "l
 import GalleryScene from "@/components/GalleryScene";
 
 const artworks = [
-  { id: "01", title: "Quiet Intensity", category: "Portrait · Acrylic", year: "2025", image: "https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=1000&q=85", shape: "portrait" },
-  { id: "02", title: "The Shape of Silence", category: "Abstract · Mixed media", year: "2025", image: "https://images.unsplash.com/photo-1541961017774-22349e4a1262?auto=format&fit=crop&w=1000&q=85", shape: "landscape" },
-  { id: "03", title: "A Study in Light", category: "Fine art · Canvas", year: "2024", image: "https://images.unsplash.com/photo-1579783902614-a3fb3927b6a5?auto=format&fit=crop&w=1000&q=85", shape: "portrait" }
+  { id: "01", title: "Lagos in Motion", category: "Cityscape · Painting", year: "2026", image: "/artworks/01-lagos-street.jpg", shape: "landscape" },
+  { id: "02", title: "Together", category: "Figurative · Painting", year: "2026", image: "/artworks/02-african-couple.jpg", shape: "portrait" },
+  { id: "03", title: "A Wall of Stories", category: "Mixed collection · Painting", year: "2026", image: "/artworks/03-gallery-collection.jpg", shape: "landscape" },
+  { id: "04", title: "The Musician", category: "Figurative · Colour study", year: "2026", image: "/artworks/04-saxophone-musician.jpg", shape: "portrait" },
+  { id: "05", title: "Quiet Intensity", category: "Pencil · Portrait", year: "2026", image: "/artworks/05-pencil-portrait-woman.jpg", shape: "portrait" },
+  { id: "06", title: "A Gentle Presence", category: "Pencil · Portrait", year: "2026", image: "/artworks/06-pencil-portrait-child.jpg", shape: "portrait" }
 ];
 
 const collections = [
