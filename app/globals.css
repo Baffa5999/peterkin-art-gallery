@@ -630,3 +630,77 @@ h2{font-size:clamp(46px,6vw,82px);font-weight:500;letter-spacing:-.075em;line-he
 .intro-strip em{
   color:#3157c8;
 }
+
+
+/* Restore Peterkin's original black, gold and warm-cream identity */
+:root{
+  --paper:#f4f3ef;
+  --white:#fff;
+  --ink:#171612;
+  --muted:#a7a095;
+  --line:#d7d0c3;
+  --accent:#d5a84f;
+}
+.gallery-header{
+  background:#100e0b;
+  border-bottom:1px solid rgba(213,168,79,.32);
+  color:#f8f1e5;
+}
+.gallery-header .gallery-brand{
+  display:flex;
+  align-items:center;
+  width:156px;
+  height:64px;
+  overflow:hidden;
+  background:#000;
+}
+.gallery-header .gallery-brand-logo{
+  display:block;
+  width:100%;
+  height:100%;
+  object-fit:contain;
+}
+.gallery-nav a{color:#e8dfcf}
+.gallery-nav a:hover,.gallery-nav a.active{color:#e4b858}
+.gallery-header-cta{
+  border-color:#d5a84f;
+  color:#f2d18b;
+}
+.gallery-header-cta:hover{background:#d5a84f;color:#17130d}
+.gallery-menu-toggle{
+  color:#f4e7cc;
+  border-color:#d5a84f;
+}
+.hero-gallery-content h1 em,
+.section-heading h2 em,
+.artist-copy h2 em,
+.intro-strip em{color:#d5a84f}
+.hero-gallery-kicker span,.eyebrow-dot{background:#d5a84f}
+.contact-section{
+  background:#17140f;
+  color:#f4f0e7;
+}
+.contact-section .eyebrow{color:#c3b79f}
+.contact-section h2{color:#fff9ef}
+.contact-section h2 em{color:#d5a84f}
+.contact-bottom{border-top-color:#514638}
+.contact-bottom p{color:#c4bcae}
+.contact-detail,.contact-detail:hover{color:#f4e7cc}
+.contact-section .whatsapp-contact{
+  background:#d5a84f;
+  border-color:#d5a84f;
+  color:#17130d;
+}
+.contact-section .whatsapp-contact:hover{background:#efc96f;color:#17130d}
+.site-footer{
+  background:#0e0c09;
+  color:#f4f0e7;
+  border-top:1px solid rgba(213,168,79,.25);
+}
+.site-footer .footer-mark,.site-footer .footer-mark span,.site-footer .footer-mark small{color:#e4b858}
+.site-footer>p,.footer-links a{color:#b9ae9a}
+.footer-links a:hover{color:#f4d38c}
+@media(max-width:650px){
+  .gallery-header .gallery-brand{width:132px;height:55px}
+  .gallery-nav{background:#100e0b;border-bottom-color:rgba(213,168,79,.32)}
+}

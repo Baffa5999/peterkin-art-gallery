@@ -41,7 +41,7 @@ export default function Home() {
     <main>
       <section className="hero-gallery" id="home">
         <header className="gallery-header">
-          <a className="gallery-brand" href="#home" aria-label="Peterkin Art home"><span>Peterkin</span><small>ART GALLERY</small></a>
+          <a className="gallery-brand" href="#home" aria-label="Peterkin Art home"><img className="gallery-brand-logo" src="https://github.com/user-attachments/assets/dd1fb0a0-e84b-42a8-8979-6f59b3147f86" alt="Peterkin Art logo" /></a>
           <nav className={menuOpen ? "gallery-nav gallery-nav-open" : "gallery-nav"} aria-label="Main navigation">
             <a href="#home" onClick={closeMenu} className="active">Home</a>
             <a href="#work" onClick={closeMenu}>Artworks</a>
