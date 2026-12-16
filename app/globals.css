@@ -499,3 +499,90 @@ h2{font-size:clamp(46px,6vw,82px);font-weight:500;letter-spacing:-.075em;line-he
  .whatsapp-contact{width:100%;justify-content:center}
  .contact-detail{font-size:12px}
 }
+
+
+/* Blue-and-white identity carried through the contact/footer end of the page */
+:root{--accent:#3157c8}
+.gallery-brand{color:#3157c8}
+.gallery-brand small{color:#3157c8}
+.gallery-header-cta{border-color:#3157c8;color:#3157c8}
+.gallery-menu-toggle{border-color:#3157c8;color:#3157c8}
+.contact-section{
+  background:#3157c8;
+  color:#fff;
+}
+.contact-section .eyebrow{color:rgba(255,255,255,.72)}
+.contact-section h2{color:#fff}
+.contact-section h2 em{color:#fff;font-style:italic}
+.contact-bottom{border-top-color:rgba(255,255,255,.35)}
+.contact-bottom p{color:rgba(255,255,255,.82)}
+.contact-detail,.contact-detail:hover{color:#fff}
+.contact-section .whatsapp-contact{
+  background:#fff;
+  border-color:#fff;
+  color:#3157c8;
+}
+.contact-section .whatsapp-contact:hover{background:#e9edff;color:#2445a8}
+.site-footer{
+  background:#2445a8;
+  color:#fff;
+}
+.site-footer .footer-mark,
+.site-footer .footer-mark span,
+.site-footer .footer-mark small{color:#fff}
+.site-footer>p,.footer-links a{color:rgba(255,255,255,.78)}
+.footer-links a:hover{color:#fff}
+
+/* Mobile hero: artwork stage and headline flow vertically, never overlap */
+@media(max-width:650px){
+  .hero-gallery{
+    display:flex;
+    flex-direction:column;
+    align-items:stretch;
+    height:auto;
+    min-height:0;
+    max-height:none;
+    padding:72px 0 66px;
+    overflow:hidden;
+  }
+  .hero-art-stage{
+    position:relative;
+    top:auto;
+    right:auto;
+    width:94%;
+    height:clamp(270px,74vw,370px);
+    margin:28px 0 0 auto;
+    flex:none;
+  }
+  .hero-art-main{right:13%;top:6%;width:49%;height:84%}
+  .hero-art-side{left:6%;bottom:7%;width:32%;height:54%}
+  .hero-gallery-content{
+    position:relative;
+    left:auto;
+    top:auto;
+    right:auto;
+    bottom:auto;
+    transform:none;
+    width:86%;
+    margin:40px 0 0 7%;
+    flex:none;
+  }
+  .hero-gallery-content h1{
+    font-size:clamp(64px,15.5vw,96px);
+    line-height:.86;
+  }
+  .hero-gallery-tagline{margin:20px 0 9px}
+  .hero-gallery-intro{max-width:290px}
+  .hero-gallery-actions{flex-wrap:wrap}
+  .hero-gallery-bottomline{
+    position:absolute;
+    left:7%;
+    right:7%;
+    bottom:14px;
+  }
+}
+@media(max-width:380px){
+  .hero-art-stage{height:clamp(250px,72vw,300px)}
+  .hero-gallery-content{margin-top:34px;width:88%}
+  .hero-gallery-content h1{font-size:clamp(60px,16vw,74px)}
+}
