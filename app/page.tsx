@@ -4,21 +4,21 @@ import { useState } from "react";
 import { ArrowDown, ArrowRight, ArrowUpRight, Menu, X, Instagram, Mail, MessageCircle, Phone } from "lucide-react";
 
 const artworks = [
-  { id: "01", title: "Lagos in Motion", category: "Cityscape · Painting", year: "2026", image: "https://github.com/user-attachments/assets/c9fd4c64-4a2c-4a51-98f9-df22c9eb4480", shape: "landscape" },
-  { id: "02", title: "Together", category: "Figurative · Painting", year: "2026", image: "https://github.com/user-attachments/assets/957d72af-4988-4b7a-a011-b6645da15371", shape: "portrait" },
-  { id: "03", title: "A Wall of Stories", category: "Mixed collection · Painting", year: "2026", image: "https://github.com/user-attachments/assets/97335e1f-45b9-488a-9aa3-558991c54ffc", shape: "landscape" },
-  { id: "04", title: "The Musician", category: "Figurative · Colour study", year: "2026", image: "https://github.com/user-attachments/assets/c4fbdc6f-738d-4b71-b99b-7eeee90d9b31", shape: "portrait" },
-  { id: "05", title: "Quiet Intensity", category: "Pencil · Portrait", year: "2026", image: "https://github.com/user-attachments/assets/3d84ac50-d2c8-409d-b8ac-847e01408a18", shape: "portrait" },
-  { id: "06", title: "A Gentle Presence", category: "Pencil · Portrait", year: "2026", image: "https://github.com/user-attachments/assets/1b4ac2e8-625e-4b79-8605-180dbea821db", shape: "portrait" }
+  { id: "01", title: "Lagos in Motion", category: "Cityscape · Painting", year: "2026", image: "https://github.com/user-attachments/assets/c9fd4c64-4a2c-4a51-98f9-df22c9eb4480", shape: "landscape", description: "A lively portrait of Lagos life, where yellow buses, busy streets and everyday encounters capture the city’s endless energy." },
+  { id: "02", title: "Together", category: "Figurative · Painting", year: "2026", image: "https://github.com/user-attachments/assets/957d72af-4988-4b7a-a011-b6645da15371", shape: "portrait", description: "Two figures share a moment of movement and connection, surrounded by flowing colours and nature-inspired patterns." },
+  { id: "03", title: "A Wall of Stories", category: "Mixed collection · Painting", year: "2026", image: "https://github.com/user-attachments/assets/97335e1f-45b9-488a-9aa3-558991c54ffc", shape: "landscape", description: "A celebration of different artistic expressions, where colours, forms and details come together to tell their own stories." },
+  { id: "04", title: "The Musician", category: "Figurative · Colour study", year: "2026", image: "https://github.com/user-attachments/assets/c4fbdc6f-738d-4b71-b99b-7eeee90d9b31", shape: "portrait", description: "A tribute to the spirit of music, capturing the presence and expression of a performer through colour and form." },
+  { id: "05", title: "Quiet Intensity", category: "Pencil · Portrait", year: "2026", image: "https://github.com/user-attachments/assets/3d84ac50-d2c8-409d-b8ac-847e01408a18", shape: "portrait", description: "A thoughtful portrait where subtle shading and careful detail reveal a powerful sense of character." },
+  { id: "06", title: "A Gentle Presence", category: "Pencil · Portrait", year: "2026", image: "https://github.com/user-attachments/assets/1b4ac2e8-625e-4b79-8605-180dbea821db", shape: "portrait", description: "A delicate study of expression and personality, brought to life through soft pencil strokes." }
 ];
 
 const additionalArtworks = [
-  { id: "07", title: "Patterned Heritage", category: "Abstract · Geometric Painting", year: "2026", image: "https://github.com/user-attachments/assets/9a0cfbe0-4559-4e17-bc63-1ef38e016a67", shape: "landscape" },
-  { id: "08", title: "Movement in Blue", category: "Figurative · Expressive Painting", year: "2026", image: "https://github.com/user-attachments/assets/71d3348f-9185-4a4b-bb34-4ba3648a6d64", shape: "portrait" },
-  { id: "09", title: "African Muse", category: "Contemporary · Portrait Painting", year: "2026", image: "https://github.com/user-attachments/assets/7a891a7b-2453-40b0-9595-df001c734420", shape: "landscape" },
-  { id: "10", title: "Heron by the Water", category: "Nature · Wildlife Painting", year: "2026", image: "https://github.com/user-attachments/assets/4c6549ba-6372-4bc6-89c4-9853eca89af1", shape: "portrait" },
-  { id: "11", title: "The Elder", category: "Pencil & Graphite · Portrait", year: "2026", image: "https://github.com/user-attachments/assets/28e3d6be-fa4b-41f5-b583-7041a9bb812d", shape: "portrait" },
-  { id: "12", title: "Quiet Confidence", category: "Pencil & Graphite · Portrait", year: "2026", image: "https://github.com/user-attachments/assets/4d5dc985-ebc8-4a02-9280-2cdcf41ecccb", shape: "portrait" }
+  { id: "07", title: "Patterned Heritage", category: "Abstract · Geometric Painting", year: "2026", image: "https://github.com/user-attachments/assets/9a0cfbe0-4559-4e17-bc63-1ef38e016a67", shape: "landscape", description: "Inspired by bold patterns and geometric forms, this piece celebrates colour, rhythm and cultural expression." },
+  { id: "08", title: "Movement in Blue", category: "Figurative · Expressive Painting", year: "2026", image: "https://github.com/user-attachments/assets/71d3348f-9185-4a4b-bb34-4ba3648a6d64", shape: "portrait", description: "An expressive study of movement, where flowing blue tones and energetic forms bring the figure to life." },
+  { id: "09", title: "African Muse", category: "Contemporary · Portrait Painting", year: "2026", image: "https://github.com/user-attachments/assets/7a891a7b-2453-40b0-9595-df001c734420", shape: "landscape", description: "A colourful celebration of African beauty and identity, brought forward through expressive portraiture and rich tones." },
+  { id: "10", title: "Heron by the Water", category: "Nature · Wildlife Painting", year: "2026", image: "https://github.com/user-attachments/assets/4c6549ba-6372-4bc6-89c4-9853eca89af1", shape: "portrait", description: "A quiet moment in nature, capturing the elegance of a heron against the calm beauty of its surroundings." },
+  { id: "11", title: "The Elder", category: "Pencil & Graphite · Portrait", year: "2026", image: "https://github.com/user-attachments/assets/28e3d6be-fa4b-41f5-b583-7041a9bb812d", shape: "portrait", description: "A tribute to age and experience, capturing the character and quiet strength carried in a weathered face." },
+  { id: "12", title: "Quiet Confidence", category: "Pencil & Graphite · Portrait", year: "2026", image: "https://github.com/user-attachments/assets/4d5dc985-ebc8-4a02-9280-2cdcf41ecccb", shape: "portrait", description: "A portrait that speaks through expression rather than words, revealing confidence through fine detail and shading." }
 ];
 
 const allArtworks = [...artworks, ...additionalArtworks];
@@ -96,7 +96,7 @@ export default function Home() {
                 <button className={`artwork-card artwork-${work.shape} artwork-${work.id}`} key={work.id} onClick={() => setActiveWork(activeWork === work.id ? null : work.id)} aria-expanded={activeWork === work.id}>
                   <div className="artwork-image-wrap"><img src={work.image} alt={`${work.title} — original artwork by Peterkin`} loading="lazy" /></div>
                   <div className="artwork-meta"><div><span className="work-number">{work.id} / {work.category}</span><h3>{work.title}</h3></div><div className="artwork-meta-side"><span className="work-year">{work.year}</span><span className="artwork-view-label">{activeWork === work.id ? "CLOSE −" : "VIEW +"}</span></div></div>
-                  {activeWork === work.id && <p className="artwork-detail">Artwork details and availability can be added here. Contact the artist to enquire about this piece.</p>}
+                  {activeWork === work.id && <div className="artwork-detail"><p>{work.description}</p><a href={`https://wa.me/2348100112879?text=${encodeURIComponent(`Hello Peterkin, I’m interested in ${work.title}. Please share its availability and details.`)}`} target="_blank" rel="noreferrer">Enquire about this artwork <ArrowUpRight size={14} /></a></div>}
                 </button>
               ))}
             </div>
@@ -108,7 +108,7 @@ export default function Home() {
                 <button className={`artwork-card artwork-${work.shape} artwork-${work.id}`} key={work.id} onClick={() => setActiveWork(activeWork === work.id ? null : work.id)} aria-expanded={activeWork === work.id}>
                   <div className="artwork-image-wrap"><img src={work.image} alt={`${work.title} — original artwork by Peterkin`} loading="lazy" /></div>
                   <div className="artwork-meta"><div><span className="work-number">{work.id} / {work.category}</span><h3>{work.title}</h3></div><div className="artwork-meta-side"><span className="work-year">{work.year}</span><span className="artwork-view-label">{activeWork === work.id ? "CLOSE −" : "VIEW +"}</span></div></div>
-                  {activeWork === work.id && <p className="artwork-detail">Artwork details and availability can be added here. Contact the artist to enquire about this piece.</p>}
+                  {activeWork === work.id && <div className="artwork-detail"><p>{work.description}</p><a href={`https://wa.me/2348100112879?text=${encodeURIComponent(`Hello Peterkin, I’m interested in ${work.title}. Please share its availability and details.`)}`} target="_blank" rel="noreferrer">Enquire about this artwork <ArrowUpRight size={14} /></a></div>}
                 </button>
               ))}
             </div>
