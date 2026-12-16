@@ -21,7 +21,23 @@ const additionalArtworks = [
   { id: "12", title: "Quiet Confidence", category: "Pencil & Graphite · Portrait", year: "2026", image: "https://github.com/user-attachments/assets/4d5dc985-ebc8-4a02-9280-2cdcf41ecccb", shape: "portrait", description: "A portrait that speaks through expression rather than words, revealing confidence through fine detail and shading." }
 ];
 
-const allArtworks = [...artworks, ...additionalArtworks];
+
+const issueEightArtworks = [
+  { id: "13", title: "Mother and Child", category: "Figurative · Painting", year: "2026", image: "https://github.com/user-attachments/assets/c21b9496-0b73-44ae-b2ba-9e825a0108e7", shape: "portrait", description: "A tender embrace rendered in flowing forms and warm, contrasting colour, celebrating the bond between mother and child." },
+  { id: "14", title: "Quiet Reflection", category: "Pencil & Graphite · Portrait", year: "2026", image: "https://github.com/user-attachments/assets/4e37686f-2c3f-4348-84f8-211bece9dbc4", shape: "portrait", description: "A carefully observed portrait where soft graphite shading brings depth, warmth and character to the sitter." },
+  { id: "15", title: "A Moment of Joy", category: "Pencil & Graphite · Portrait", year: "2026", image: "https://github.com/user-attachments/assets/3c7525df-d65c-4015-a782-997ca9220aa8", shape: "portrait", description: "A smiling portrait captured through delicate tonal transitions and expressive pencil detail." },
+  { id: "16", title: "Distinguished", category: "Pencil & Graphite · Portrait", year: "2026", image: "https://github.com/user-attachments/assets/cd3c0379-8dbc-4648-bbd4-644df7d809e6", shape: "portrait", description: "A formal portrait study that balances crisp detail with gentle shading to convey poise and confidence." },
+  { id: "17", title: "Poised", category: "Pencil & Graphite · Portrait", year: "2026", image: "https://github.com/user-attachments/assets/af4916a8-a4d4-4020-aed9-246f63335781", shape: "portrait", description: "A composed portrait defined by thoughtful expression, fine tonal work and carefully rendered detail." },
+  { id: "18", title: "Golden Horizon", category: "Abstract · Painting", year: "2026", image: "https://github.com/user-attachments/assets/579b0c4b-7520-44f7-b2fa-8f5a2b0106cc", shape: "landscape", description: "A luminous landscape of layered gold, earth and light, suggesting the shifting colours of a distant horizon." },
+  { id: "19", title: "Dance of Flame", category: "Figurative · Painting", year: "2026", image: "https://github.com/user-attachments/assets/c4284957-a6c5-4232-a4ff-7107896780e2", shape: "portrait", description: "A dancer turns through a sweep of fiery red fabric, with bold movement and dramatic contrast giving the figure life." },
+  { id: "20", title: "The Young Scholar", category: "Pencil & Graphite · Portrait", year: "2026", image: "https://github.com/user-attachments/assets/84bff685-7b4b-4a63-883b-b49d1276090d", shape: "portrait", description: "A framed graphite portrait whose precise linework and subtle shadows honour the sitter's quiet presence." },
+  { id: "21", title: "The Lion's Gaze", category: "Wildlife · Painting", year: "2026", image: "https://github.com/user-attachments/assets/0721ac69-f328-4a2e-8075-83ff544a77d0", shape: "landscape", description: "A commanding lion emerges from a vivid field of colour, its steady gaze anchoring this expressive multi-panel composition." },
+  { id: "22", title: "Dance of Flame — Study", category: "Figurative · Painting", year: "2026", image: "https://github.com/user-attachments/assets/edbcdf6c-b1b4-4859-a7ea-c53b58a7b691", shape: "portrait", description: "A closer view of the dancer in motion, where flowing red fabric and warm light create a sense of rhythm." },
+  { id: "23", title: "Inside the Studio", category: "Studio · Exhibition View", year: "2026", image: "https://github.com/user-attachments/assets/cdd8c9bb-ceff-4443-b9d3-2af6f145614b", shape: "portrait", description: "A glimpse into the artist's studio, where finished works, colour studies and canvases share the same creative space." },
+  { id: "24", title: "Motion in Blue", category: "Abstract · Painting", year: "2026", image: "https://github.com/user-attachments/assets/9ba20b27-1eb7-46c3-a16f-693534ad7424", shape: "portrait", description: "Sweeping blue and white strokes trace a figure in motion, capturing energy through a fluid, expressive composition." }
+];
+
+const allArtworks = [...artworks, ...additionalArtworks, ...issueEightArtworks];
 const isPencilWork = (work: typeof allArtworks[number]) => /pencil|graphite/i.test(work.category);
 
 const collections = [
