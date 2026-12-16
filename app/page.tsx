@@ -98,8 +98,8 @@ export default function Home() {
             <div className="artwork-grid">
               {allArtworks.filter((work) => !isPencilWork(work)).slice(0, showAllWorks ? undefined : 4).map((work) => (
                 <button className={`artwork-card artwork-${work.shape} artwork-${work.id}`} key={work.id} onClick={() => setActiveWork(activeWork === work.id ? null : work.id)} aria-expanded={activeWork === work.id}>
-                  <div className="artwork-image-wrap"><img src={work.image} alt={`${work.title} — original artwork by Peterkin`} loading="lazy" /><span className="artwork-view">{activeWork === work.id ? "CLOSE −" : "VIEW +"}</span></div>
-                  <div className="artwork-meta"><div><span className="work-number">{work.id} / {work.category}</span><h3>{work.title}</h3></div><span className="work-year">{work.year}</span></div>
+                  <div className="artwork-image-wrap"><img src={work.image} alt={`${work.title} — original artwork by Peterkin`} loading="lazy" /></div>
+                  <div className="artwork-meta"><div><span className="work-number">{work.id} / {work.category}</span><h3>{work.title}</h3></div><div className="artwork-meta-side"><span className="work-year">{work.year}</span><span className="artwork-view-label">{activeWork === work.id ? "CLOSE −" : "VIEW +"}</span></div></div>
                   {activeWork === work.id && <p className="artwork-detail">Artwork details and availability can be added here. Contact the artist to enquire about this piece.</p>}
                 </button>
               ))}
@@ -110,8 +110,8 @@ export default function Home() {
             <div className="artwork-grid">
               {allArtworks.filter(isPencilWork).slice(0, showAllWorks ? undefined : 2).map((work) => (
                 <button className={`artwork-card artwork-${work.shape} artwork-${work.id}`} key={work.id} onClick={() => setActiveWork(activeWork === work.id ? null : work.id)} aria-expanded={activeWork === work.id}>
-                  <div className="artwork-image-wrap"><img src={work.image} alt={`${work.title} — original artwork by Peterkin`} loading="lazy" /><span className="artwork-view">{activeWork === work.id ? "CLOSE −" : "VIEW +"}</span></div>
-                  <div className="artwork-meta"><div><span className="work-number">{work.id} / {work.category}</span><h3>{work.title}</h3></div><span className="work-year">{work.year}</span></div>
+                  <div className="artwork-image-wrap"><img src={work.image} alt={`${work.title} — original artwork by Peterkin`} loading="lazy" /></div>
+                  <div className="artwork-meta"><div><span className="work-number">{work.id} / {work.category}</span><h3>{work.title}</h3></div><div className="artwork-meta-side"><span className="work-year">{work.year}</span><span className="artwork-view-label">{activeWork === work.id ? "CLOSE −" : "VIEW +"}</span></div></div>
                   {activeWork === work.id && <p className="artwork-detail">Artwork details and availability can be added here. Contact the artist to enquire about this piece.</p>}
                 </button>
               ))}
