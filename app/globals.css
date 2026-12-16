@@ -22,6 +22,13 @@ button{font:inherit}
 .hero-index{display:flex;justify-content:space-between;max-width:410px;margin-top:auto;padding-top:24px;border-top:1px solid var(--line);font:9px var(--mono);letter-spacing:1px;color:#99978f}
 .hero-art{position:relative;margin:42px 0 42px;background:#eeece6;overflow:hidden;min-height:480px}
 .hero-art canvas{width:100%!important;height:100%!important;position:absolute;inset:0}
+.gallery-scene{position:absolute;inset:0;overflow:hidden;touch-action:pan-y}
+.gallery-scene canvas{width:100%!important;height:100%!important;display:block}
+.gallery-scene-hint{position:absolute;right:18px;bottom:48px;z-index:3;padding:9px 12px;background:rgba(244,243,239,.82);color:#77736b;font:8px var(--mono);letter-spacing:1px;pointer-events:none}
+.gallery-scene-hint span{margin-left:8px;color:var(--accent)}
+.gallery-scene-fallback{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:14px;padding:36px}
+.gallery-scene-fallback img{width:27%;height:62%;object-fit:cover;box-shadow:0 12px 32px #25252122;border:8px solid #f7f4ec}
+@media(max-width:650px){.gallery-scene-hint{right:12px;bottom:38px;font-size:7px}.gallery-scene-fallback{gap:7px;padding:20px}.gallery-scene-fallback img{width:30%;height:52%;border-width:5px}}
 .hero-art-label,.hero-art-caption{position:absolute;left:22px;right:22px;z-index:2;display:flex;justify-content:space-between;font:9px var(--mono);letter-spacing:1px;color:#858078;pointer-events:none}
 .hero-art-label{top:19px}.hero-art-caption{bottom:18px}
 .hero-side-note{position:absolute;right:1.8%;top:50%;writing-mode:vertical-rl;transform:translateY(-50%);font:8px var(--mono);letter-spacing:2px;color:#a4a198}
