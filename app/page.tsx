@@ -60,9 +60,9 @@ export default function Home() {
           <div className="gallery-light gallery-light-one"></div>
           <div className="gallery-light gallery-light-two"></div>
           <div className="gallery-art-frame gallery-art-left"><img src={artworks[0].image} alt="" /></div>
-          <div className="gallery-art-frame gallery-art-feature"><img src={artworks[1].image} alt="" /></div>
-          <div className="gallery-art-frame gallery-art-right"><img src={artworks[3].image} alt="" /></div>
-          <div className="gallery-art-frame gallery-art-small"><img src={artworks[2].image} alt="" /></div>
+          <div className="gallery-art-frame gallery-art-feature"><img src={additionalArtworks[2].image} alt="" /></div>
+          <div className="gallery-art-frame gallery-art-right"><img src={additionalArtworks[3].image} alt="" /></div>
+          <div className="gallery-art-frame gallery-art-small"><img src={additionalArtworks[1].image} alt="" /></div>
           <div className="gallery-sculpture"><span></span></div>
           <div className="gallery-bench"></div>
         </div>
