@@ -46,7 +46,6 @@ export default function Home() {
             <a href="#home" onClick={closeMenu} className="active">Home</a>
             <a href="#work" onClick={closeMenu}>Artworks</a>
             <a href="#artist" onClick={closeMenu}>About</a>
-            <a href="#collections" onClick={closeMenu}>Exhibitions</a>
             <a href="#contact" onClick={closeMenu}>Commissions</a>
             <a href="#contact" onClick={closeMenu}>Contact</a>
           </nav>
@@ -119,16 +118,6 @@ export default function Home() {
             {showAllWorks ? "Show selected works" : "View all works"} <ArrowRight size={16} />
           </button>
           <span>{showAllWorks ? "SHOWING THE COMPLETE COLLECTION" : "A SELECTION FROM THE COMPLETE COLLECTION"}</span>
-        </div>
-      </section>
-
-      <section className="collections-section section-pad" id="collections">
-        <div className="section-heading">
-          <div><p className="eyebrow">FIND YOUR POINT OF VIEW · 002</p><h2>Explore the <em>unfamiliar.</em></h2></div>
-          <p className="heading-note">Art takes many forms. Step into a collection and find the one that speaks to you.</p>
-        </div>
-        <div className="collection-list">
-          {collections.map((item) => <a href="#work" className="collection-row" key={item.number}><span>{item.number}</span><h3>{item.title}</h3><p>{item.note}</p><ArrowUpRight className="collection-arrow" /></a>)}
         </div>
       </section>
 
