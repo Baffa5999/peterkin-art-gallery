@@ -38,6 +38,10 @@ const issueEightArtworks = [
 ];
 
 const allArtworks = [...artworks, ...additionalArtworks, ...issueEightArtworks];
+const paintingDisplayOrder = ["04", "03", "07", "08", "09", "10", "18", "19", "21", "22", "24", "13", "01", "02"];
+const orderedPaintings = allArtworks
+  .filter((work) => !isPencilWork(work))
+  .sort((a, b) => paintingDisplayOrder.indexOf(a.id) - paintingDisplayOrder.indexOf(b.id));
 const isPencilWork = (work: typeof allArtworks[number]) => /pencil|graphite/i.test(work.category);
 
 const collections = [
@@ -110,7 +114,7 @@ export default function Home() {
           <section className="artwork-category" aria-labelledby="paintings-heading">
             <div className="artwork-category-heading"><div><p className="eyebrow">COLOUR · FORM · EXPRESSION</p><h3 id="paintings-heading">Paintings</h3></div><span>{allArtworks.filter((work) => !isPencilWork(work)).length.toString().padStart(2, "0")} WORKS</span></div>
             <div className="artwork-grid">
-              {allArtworks.filter((work) => !isPencilWork(work)).slice(0, showAllWorks ? undefined : 4).map((work) => (
+              {orderedPaintings.slice(0, showAllWorks ? undefined : 4).map((work) => (
                 <button className={`artwork-card artwork-${work.shape} artwork-${work.id}`} key={work.id} onClick={() => setActiveWork(activeWork === work.id ? null : work.id)} aria-expanded={activeWork === work.id}>
                   <div className="artwork-image-wrap"><img src={work.image} alt={`${work.title} — original artwork by Peterkin`} loading="lazy" /></div>
                   <div className="artwork-meta"><div><span className="work-number">{work.id} / {work.category}</span><h3>{work.title}</h3></div><div className="artwork-meta-side"><span className="work-year">{work.year}</span><span className="artwork-view-label">{activeWork === work.id ? "CLOSE −" : "VIEW +"}</span></div></div>
