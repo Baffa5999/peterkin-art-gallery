@@ -5,12 +5,12 @@ import { ArrowDown, ArrowRight, ArrowUpRight, Menu, X, Instagram, Mail } from "l
 import GalleryScene from "@/components/GalleryScene";
 
 const artworks = [
-  { id: "01", title: "Lagos in Motion", category: "Cityscape · Painting", year: "2026", image: "/artworks/01-lagos-street.jpg", shape: "landscape" },
-  { id: "02", title: "Together", category: "Figurative · Painting", year: "2026", image: "/artworks/02-african-couple.jpg", shape: "portrait" },
-  { id: "03", title: "A Wall of Stories", category: "Mixed collection · Painting", year: "2026", image: "/artworks/03-gallery-collection.jpg", shape: "landscape" },
-  { id: "04", title: "The Musician", category: "Figurative · Colour study", year: "2026", image: "/artworks/04-saxophone-musician.jpg", shape: "portrait" },
-  { id: "05", title: "Quiet Intensity", category: "Pencil · Portrait", year: "2026", image: "/artworks/05-pencil-portrait-woman.jpg", shape: "portrait" },
-  { id: "06", title: "A Gentle Presence", category: "Pencil · Portrait", year: "2026", image: "/artworks/06-pencil-portrait-child.jpg", shape: "portrait" }
+  { id: "01", title: "Lagos in Motion", category: "Cityscape · Painting", year: "2026", image: "https://github.com/user-attachments/assets/c9fd4c64-4a2c-4a51-98f9-df22c9eb4480", shape: "landscape" },
+  { id: "02", title: "Together", category: "Figurative · Painting", year: "2026", image: "https://github.com/user-attachments/assets/957d72af-4988-4b7a-a011-b6645da15371", shape: "portrait" },
+  { id: "03", title: "A Wall of Stories", category: "Mixed collection · Painting", year: "2026", image: "https://github.com/user-attachments/assets/97335e1f-45b9-488a-9aa3-558991c54ffc", shape: "landscape" },
+  { id: "04", title: "The Musician", category: "Figurative · Colour study", year: "2026", image: "https://github.com/user-attachments/assets/c4fbdc6f-738d-4b71-b99b-7eeee90d9b31", shape: "portrait" },
+  { id: "05", title: "Quiet Intensity", category: "Pencil · Portrait", year: "2026", image: "https://github.com/user-attachments/assets/3d84ac50-d2c8-409d-b8ac-847e01408a18", shape: "portrait" },
+  { id: "06", title: "A Gentle Presence", category: "Pencil · Portrait", year: "2026", image: "https://github.com/user-attachments/assets/1b4ac2e8-625e-4b79-8605-180dbea821db", shape: "portrait" }
 ];
 
 const collections = [
@@ -71,7 +71,7 @@ export default function Home() {
         <div className="artwork-grid">
           {artworks.map((work, index) => (
             <button className={`artwork-card artwork-${work.shape}`} key={work.id} onClick={() => setActiveWork(activeWork === work.id ? null : work.id)} aria-expanded={activeWork === work.id}>
-              <div className="artwork-image-wrap"><img src={work.image} alt={`Artwork placeholder for ${work.title}`} loading="lazy" /><span className="artwork-view">{activeWork === work.id ? "CLOSE −" : "VIEW +"} </span></div>
+              <div className="artwork-image-wrap"><img src={work.image} alt={`${work.title} — original artwork by Peterkin`} loading="lazy" /><span className="artwork-view">{activeWork === work.id ? "CLOSE −" : "VIEW +"} </span></div>
               <div className="artwork-meta"><div><span className="work-number">{work.id} / {work.category}</span><h3>{work.title}</h3></div><span className="work-year">{work.year}</span></div>
               {activeWork === work.id && <p className="artwork-detail">Artwork details and availability can be added here. Contact the artist to enquire about this piece.</p>}
             </button>
@@ -90,7 +90,7 @@ export default function Home() {
       </section>
 
       <section className="artist-section section-pad" id="artist">
-        <div className="artist-image"><img src="https://images.unsplash.com/photo-1577083552431-6e5fd01aa342?auto=format&fit=crop&w=1200&q=85" alt="Colourful contemporary painting in a gallery" loading="lazy" /><span>THE ARTIST’S WORLD — 003</span></div>
+        <div className="artist-image"><img src="https://github.com/user-attachments/assets/27e38bdf-314e-4239-bf57-ea85cd1f288a" alt="Portrait of the artist Peterkin" loading="lazy" /><span>THE ARTIST’S WORLD — 003</span></div>
         <div className="artist-copy"><p className="eyebrow">BEHIND THE CANVAS</p><h2>Curiosity is<br />the <em>starting point.</em></h2><p>Peterkin Art is a space for creative exploration — bringing different styles, subjects and approaches together. Every work is an invitation to pause, look closer and discover a new perspective.</p><a href="#contact" className="text-link">Get to know the artist <ArrowUpRight size={16} /></a></div>
       </section>
 
