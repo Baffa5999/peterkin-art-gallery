@@ -863,3 +863,39 @@ h2{font-size:clamp(46px,6vw,82px);font-weight:500;letter-spacing:-.075em;line-he
   .hero-gallery .hero-room-art-left{left:40%!important;width:26%!important}
   .hero-gallery .hero-room-art-feature{left:69%!important;width:26%!important}
 }
+
+
+/* Mobile hero: scale the gallery frames down and lift the Peterkin title */
+@media(max-width:650px){
+  .hero-gallery .hero-room-art-left{
+    left:45%!important;
+    top:18%!important;
+    width:19%!important;
+    height:23%!important;
+    padding:5px!important;
+    transform:rotate(-2deg)!important;
+  }
+  .hero-gallery .hero-room-art-feature{
+    left:68%!important;
+    top:13%!important;
+    width:20%!important;
+    height:30%!important;
+    padding:6px!important;
+    transform:rotate(1.5deg)!important;
+  }
+  .hero-gallery .hero-gallery-content{
+    top:49%!important;
+    left:7%!important;
+    width:86%!important;
+  }
+  .hero-gallery .hero-gallery-content h1{
+    font-size:clamp(62px,15vw,86px)!important;
+    line-height:.84!important;
+  }
+  .hero-gallery .hero-gallery-tagline{margin-top:14px!important}
+}
+@media(max-width:380px){
+  .hero-gallery .hero-room-art-left{left:43%!important;width:19%!important;height:22%!important}
+  .hero-gallery .hero-room-art-feature{left:67%!important;width:20%!important;height:29%!important}
+  .hero-gallery .hero-gallery-content{top:48%!important}
+}
