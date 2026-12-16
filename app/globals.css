@@ -979,3 +979,15 @@ h2{font-size:clamp(46px,6vw,82px);font-weight:500;letter-spacing:-.075em;line-he
     bottom:auto!important;
   }
 }
+
+
+/* Position the welcome copy just below the top logo on mobile */
+@media(max-width:650px){
+  .hero-gallery .hero-gallery-content{
+    top:15%!important;
+    bottom:auto!important;
+  }
+}
+@media(max-width:380px){
+  .hero-gallery .hero-gallery-content{top:15%!important}
+}
