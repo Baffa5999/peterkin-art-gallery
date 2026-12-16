@@ -309,3 +309,30 @@ h2{font-size:clamp(46px,6vw,82px);font-weight:500;letter-spacing:-.075em;line-he
 .artwork-category .artwork-card:hover .artwork-image-wrap img{
   transform:scale(1.16);
 }
+
+
+/* Per-artwork crop tuning: subtle trims only where requested */
+.artwork-category .artwork-image-wrap img{
+  transform:scale(1);
+  transform-origin:center center;
+}
+.artwork-category .artwork-card:hover .artwork-image-wrap img{
+  transform:scale(1);
+}
+.artwork-category .artwork-card.artwork-01 .artwork-image-wrap img{
+  transform:scale(1.035);
+  transform-origin:right bottom;
+}
+.artwork-category .artwork-card.artwork-02 .artwork-image-wrap img{
+  transform:scale(1.045);
+  transform-origin:center bottom;
+}
+.artwork-category .artwork-card.artwork-04 .artwork-image-wrap img{
+  transform:scale(1);
+  transform-origin:center center;
+}
+.artwork-category .artwork-card.artwork-01:hover .artwork-image-wrap img,
+.artwork-category .artwork-card.artwork-02:hover .artwork-image-wrap img,
+.artwork-category .artwork-card.artwork-04:hover .artwork-image-wrap img{
+  transform:inherit;
+}
