@@ -26,19 +26,20 @@ export default function Home() {
 
   return (
     <main>
-      <header className="site-header">
-        <a className="wordmark" href="#home" aria-label="Peterkin Art home">PETERKIN<span>®</span><small>ART</small></a>
-        <nav className={menuOpen ? "nav-links nav-open" : "nav-links"} aria-label="Main navigation">
-          <a href="#work" onClick={closeMenu}>Selected work</a>
-          <a href="#collections" onClick={closeMenu}>Collections</a>
-          <a href="#artist" onClick={closeMenu}>The artist</a>
-          <a href="#contact" onClick={closeMenu}>Contact</a>
-        </nav>
-        <a className="header-cta" href="#contact">Let’s talk <ArrowUpRight size={15} /></a>
-        <button className="menu-toggle" onClick={() => setMenuOpen(!menuOpen)} aria-label={menuOpen ? "Close menu" : "Open menu"}>{menuOpen ? <X /> : <Menu />}</button>
-      </header>
-
       <section className="hero-gallery" id="home">
+        <header className="gallery-header">
+          <a className="gallery-brand" href="#home" aria-label="Peterkin Art home">Peterkin <em>Art</em><small>Paint · Inspire · Illuminate</small></a>
+          <nav className={menuOpen ? "gallery-nav gallery-nav-open" : "gallery-nav"} aria-label="Main navigation">
+            <a href="#home" onClick={closeMenu} className="active">Home</a>
+            <a href="#work" onClick={closeMenu}>Artworks</a>
+            <a href="#artist" onClick={closeMenu}>About</a>
+            <a href="#collections" onClick={closeMenu}>Exhibitions</a>
+            <a href="#contact" onClick={closeMenu}>Commissions</a>
+            <a href="#contact" onClick={closeMenu}>Contact</a>
+          </nav>
+          <a className="gallery-header-cta" href="#work">Explore Gallery <ArrowUpRight size={13}/></a>
+          <button className="gallery-menu-toggle" onClick={() => setMenuOpen(!menuOpen)} aria-label={menuOpen ? "Close menu" : "Open menu"}>{menuOpen ? <X/> : <Menu/>}</button>
+        </header>
         <div className="gallery-architecture" aria-hidden="true">
           <div className="gallery-ceiling"></div>
           <div className="gallery-back-wall"></div>
@@ -60,10 +61,10 @@ export default function Home() {
           <p className="hero-gallery-intro">A celebration of creativity, emotion and the beauty of life through paint.</p>
           <div className="hero-gallery-actions">
             <a href="#work" className="hero-gallery-primary">Enter Gallery <ArrowUpRight size={16} /></a>
-            <a href="#work" className="hero-gallery-secondary"><span>↓</span> Explore the collection</a>
+            <a href="#work" className="hero-gallery-secondary"><span>▶</span> Watch Vision</a>
           </div>
         </div>
-        <div className="hero-gallery-topline"><span>PETERKIN ART / INDEPENDENT VISUAL ARTIST</span><span>EST. 2026</span></div>
+        
         <div className="hero-gallery-bottomline"><span>PAINT · INSPIRE · ILLUMINATE</span><a href="#work">SCROLL TO EXPLORE ↓</a><span>LAGOS, NIGERIA</span></div>
       </section>
 
