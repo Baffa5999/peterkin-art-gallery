@@ -192,3 +192,6 @@ h2{font-size:clamp(46px,6vw,82px);font-weight:500;letter-spacing:-.075em;line-he
  .artwork-more-wrap{margin-top:46px}
  .artwork-more-button{width:100%;justify-content:space-between}
 }
+
+.gallery-brand-logo{display:block;width:104px;height:68px;object-fit:contain;object-position:center;background:#050403}
+@media(max-width:650px){.gallery-brand-logo{width:82px;height:58px}}
