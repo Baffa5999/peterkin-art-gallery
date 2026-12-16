@@ -38,11 +38,11 @@ const issueEightArtworks = [
 ];
 
 const allArtworks = [...artworks, ...additionalArtworks, ...issueEightArtworks];
+const isPencilWork = (work: typeof allArtworks[number]) => /pencil|graphite/i.test(work.category);
 const paintingDisplayOrder = ["04", "03", "07", "08", "09", "10", "18", "19", "21", "22", "24", "13", "01", "02"];
 const orderedPaintings = allArtworks
   .filter((work) => !isPencilWork(work))
   .sort((a, b) => paintingDisplayOrder.indexOf(a.id) - paintingDisplayOrder.indexOf(b.id));
-const isPencilWork = (work: typeof allArtworks[number]) => /pencil|graphite/i.test(work.category);
 
 const collections = [
   { number: "01", title: "Portraits", note: "Faces, feeling & identity" },
