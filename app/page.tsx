@@ -133,7 +133,7 @@ export default function Home() {
       </section>
 
       <section className="artist-section section-pad" id="artist">
-        <div className="artist-image"><img src="https://github.com/user-attachments/assets/07f93142-7fc9-4111-80f9-390feaf390d7" alt="Portrait of the artist Peterkin" loading="lazy" /><span>THE ARTIST’S WORLD — 003</span></div>
+        <div className="artist-image"><img src="https://images.unsplash.com/photo-1759333213207-daabf2584348?auto=format&fit=crop&fm=jpg&ixid=NHwxMjA3fDA%3D&ixlib=rb-4.1.0&q=60&w=3000" alt="Artist workshop filled with paintings, canvases, easels and creative materials" loading="lazy" /><span>THE ARTIST’S WORLD — 003</span></div>
         <div className="artist-copy"><p className="eyebrow">BEHIND THE CANVAS</p><h2>Curiosity is<br />the <em>starting point.</em></h2><p>Peterkin Art is a space for creative exploration — bringing different styles, subjects and approaches together. Every work is an invitation to pause, look closer and discover a new perspective.</p><a href="#contact" className="text-link">Get to know the artist <ArrowUpRight size={16} /></a></div>
       </section>
 
