@@ -620,3 +620,13 @@ h2{font-size:clamp(46px,6vw,82px);font-weight:500;letter-spacing:-.075em;line-he
   letter-spacing:1.8px;
   line-height:1;
 }
+
+
+/* Consistent Peterkin blue for highlighted editorial words */
+:root{--accent:#3157c8}
+.hero-gallery-content h1 em,
+.section-heading h2 em,
+.artist-copy h2 em,
+.intro-strip em{
+  color:#3157c8;
+}
