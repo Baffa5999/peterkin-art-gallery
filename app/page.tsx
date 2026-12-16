@@ -53,7 +53,8 @@ const collections = [
 export default function Home() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [activeWork, setActiveWork] = useState<string | null>(null);
-  const [showAllWorks, setShowAllWorks] = useState(false);
+  const [showAllPaintings, setShowAllPaintings] = useState(false);
+  const [showAllPencilWorks, setShowAllPencilWorks] = useState(false);
 
   const closeMenu = () => setMenuOpen(false);
 
@@ -111,7 +112,7 @@ export default function Home() {
           <section className="artwork-category" aria-labelledby="paintings-heading">
             <div className="artwork-category-heading"><div><p className="eyebrow">COLOUR · FORM · EXPRESSION</p><h3 id="paintings-heading">Paintings</h3></div><span>{allArtworks.filter((work) => !isPencilWork(work)).length.toString().padStart(2, "0")} WORKS</span></div>
             <div className="artwork-grid">
-              {orderedPaintings.slice(0, showAllWorks ? undefined : 4).map((work) => (
+              {orderedPaintings.slice(0, showAllPaintings ? undefined : 4).map((work) => (
                 <button className={`artwork-card artwork-${work.shape} artwork-${work.id}`} key={work.id} onClick={() => setActiveWork(activeWork === work.id ? null : work.id)} aria-expanded={activeWork === work.id}>
                   <div className="artwork-image-wrap"><img src={work.image} alt={`${work.title} — original artwork by Peterkin`} loading="lazy" /></div>
                   <div className="artwork-meta"><div><span className="work-number">{work.id} / {work.category}</span><h3>{work.title}</h3></div><div className="artwork-meta-side"><span className="work-year">{work.year}</span><span className="artwork-view-label">{activeWork === work.id ? "CLOSE −" : "VIEW +"}</span></div></div>
@@ -119,11 +120,19 @@ export default function Home() {
                 </button>
               ))}
             </div>
+            {orderedPaintings.length > 4 && (
+              <div className="artwork-more-wrap">
+                <button className="artwork-more-button" type="button" onClick={() => setShowAllPaintings(!showAllPaintings)} aria-expanded={showAllPaintings}>
+                  {showAllPaintings ? "Show fewer paintings" : "View more paintings"} <ArrowRight size={16} />
+                </button>
+                <span>{showAllPaintings ? "SHOWING ALL PAINTINGS" : `SHOWING 4 OF ${orderedPaintings.length} PAINTINGS`}</span>
+              </div>
+            )}
           </section>
           <section className="artwork-category" aria-labelledby="pencil-heading">
             <div className="artwork-category-heading"><div><p className="eyebrow">LINE · DETAIL · CHARACTER</p><h3 id="pencil-heading">Pencil &amp; Graphite</h3></div><span>{allArtworks.filter(isPencilWork).length.toString().padStart(2, "0")} WORKS</span></div>
             <div className="artwork-grid">
-              {allArtworks.filter(isPencilWork).slice(0, showAllWorks ? undefined : 2).map((work) => (
+              {allArtworks.filter(isPencilWork).slice(0, showAllPencilWorks ? undefined : 2).map((work) => (
                 <button className={`artwork-card artwork-${work.shape} artwork-${work.id}`} key={work.id} onClick={() => setActiveWork(activeWork === work.id ? null : work.id)} aria-expanded={activeWork === work.id}>
                   <div className="artwork-image-wrap"><img src={work.image} alt={`${work.title} — original artwork by Peterkin`} loading="lazy" /></div>
                   <div className="artwork-meta"><div><span className="work-number">{work.id} / {work.category}</span><h3>{work.title}</h3></div><div className="artwork-meta-side"><span className="work-year">{work.year}</span><span className="artwork-view-label">{activeWork === work.id ? "CLOSE −" : "VIEW +"}</span></div></div>
@@ -131,13 +140,15 @@ export default function Home() {
                 </button>
               ))}
             </div>
+            {allArtworks.filter(isPencilWork).length > 2 && (
+              <div className="artwork-more-wrap">
+                <button className="artwork-more-button" type="button" onClick={() => setShowAllPencilWorks(!showAllPencilWorks)} aria-expanded={showAllPencilWorks}>
+                  {showAllPencilWorks ? "Show fewer pencil works" : "View more pencil works"} <ArrowRight size={16} />
+                </button>
+                <span>{showAllPencilWorks ? "SHOWING ALL PENCIL & GRAPHITE WORKS" : `SHOWING 2 OF ${allArtworks.filter(isPencilWork).length} PENCIL & GRAPHITE WORKS`}</span>
+              </div>
+            )}
           </section>
-        </div>
-        <div className="artwork-more-wrap">
-          <button className="artwork-more-button" type="button" onClick={() => setShowAllWorks(!showAllWorks)} aria-expanded={showAllWorks}>
-            {showAllWorks ? "Show selected works" : "View all works"} <ArrowRight size={16} />
-          </button>
-          <span>{showAllWorks ? "SHOWING THE COMPLETE COLLECTION" : "A SELECTION FROM THE COMPLETE COLLECTION"}</span>
         </div>
       </section>
 
