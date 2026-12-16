@@ -53,31 +53,27 @@ export default function Home() {
           <a className="gallery-header-cta" href="#work">Explore Gallery <ArrowUpRight size={13}/></a>
           <button className="gallery-menu-toggle" onClick={() => setMenuOpen(!menuOpen)} aria-label={menuOpen ? "Close menu" : "Open menu"}>{menuOpen ? <X/> : <Menu/>}</button>
         </header>
-        <div className="gallery-architecture" aria-hidden="true">
-          <div className="gallery-ceiling"></div>
-          <div className="gallery-back-wall"></div>
-          <div className="gallery-floor"></div>
-          <div className="gallery-light gallery-light-one"></div>
-          <div className="gallery-light gallery-light-two"></div>
-          <div className="gallery-art-frame gallery-art-left"><img src={artworks[0].image} alt="" /></div>
-          <div className="gallery-art-frame gallery-art-feature"><img src={additionalArtworks[2].image} alt="" /></div>
-          <div className="gallery-art-frame gallery-art-right"><img src={additionalArtworks[3].image} alt="" /></div>
-          <div className="gallery-art-frame gallery-art-small"><img src={additionalArtworks[1].image} alt="" /></div>
-          <div className="gallery-sculpture"><span></span></div>
-          <div className="gallery-bench"></div>
+        <div className="hero-art-stage" aria-label="Selected paintings by Peterkin">
+          <div className="hero-art-main">
+            <img src={additionalArtworks[2].image} alt="African Muse, a vivid portrait painting by Peterkin" />
+            <span className="hero-art-caption">01 / AFRICAN MUSE</span>
+          </div>
+          <div className="hero-art-side">
+            <img src={artworks[0].image} alt="Lagos in Motion, an expressive cityscape painting by Peterkin" />
+            <span className="hero-art-caption">02 / LAGOS IN MOTION</span>
+          </div>
+          <span className="hero-art-index">SELECTED WORKS · 2026</span>
         </div>
-        <div className="hero-gallery-shade"></div>
         <div className="hero-gallery-content">
-          <p className="hero-gallery-kicker"><span></span> WELCOME TO</p>
-          <h1>Peterkin<br /><em>Art.</em></h1>
-          <p className="hero-gallery-tagline">Where art speaks beyond words.</p>
-          <p className="hero-gallery-intro">A celebration of creativity, emotion and the beauty of life through paint.</p>
+          <p className="hero-gallery-kicker"><span></span> AN ARTIST’S PRACTICE</p>
+          <h1>Feeling<br />takes <em>form.</em></h1>
+          <p className="hero-gallery-tagline">A world seen through Peterkin.</p>
+          <p className="hero-gallery-intro">Paintings, portraits and experiments made to make you look twice.</p>
           <div className="hero-gallery-actions">
-            <a href="#work" className="hero-gallery-primary">Enter Gallery <ArrowUpRight size={16} /></a>
-            <a href="#work" className="hero-gallery-secondary"><span>▶</span> Watch Vision</a>
+            <a href="#work" className="hero-gallery-primary">Explore the work <ArrowUpRight size={16} /></a>
+            <a href="#artist" className="hero-gallery-secondary">Meet the artist <ArrowRight size={15} /></a>
           </div>
         </div>
-        
         <div className="hero-gallery-bottomline"><span>PAINT · INSPIRE · ILLUMINATE</span><a href="#work">SCROLL TO EXPLORE ↓</a><a href="https://instagram.com" target="_blank" rel="noreferrer" aria-label="Follow Peterkin Art on Instagram"><Instagram size={13} aria-hidden="true" /> INSTAGRAM</a><span>LAGOS, NIGERIA</span></div>
       </section>
 
@@ -98,8 +94,8 @@ export default function Home() {
             <div className="artwork-grid">
               {allArtworks.filter((work) => !isPencilWork(work)).slice(0, showAllWorks ? undefined : 4).map((work) => (
                 <button className={`artwork-card artwork-${work.shape} artwork-${work.id}`} key={work.id} onClick={() => setActiveWork(activeWork === work.id ? null : work.id)} aria-expanded={activeWork === work.id}>
-                  <div className="artwork-image-wrap"><img src={work.image} alt={`${work.title} — original artwork by Peterkin`} loading="lazy" /><span className="artwork-view">{activeWork === work.id ? "CLOSE −" : "VIEW +"}</span></div>
-                  <div className="artwork-meta"><div><span className="work-number">{work.id} / {work.category}</span><h3>{work.title}</h3></div><span className="work-year">{work.year}</span></div>
+                  <div className="artwork-image-wrap"><img src={work.image} alt={`${work.title} — original artwork by Peterkin`} loading="lazy" /></div>
+                  <div className="artwork-meta"><div><span className="work-number">{work.id} / {work.category}</span><h3>{work.title}</h3></div><div className="artwork-meta-side"><span className="work-year">{work.year}</span><span className="artwork-view-label">{activeWork === work.id ? "CLOSE −" : "VIEW +"}</span></div></div>
                   {activeWork === work.id && <p className="artwork-detail">Artwork details and availability can be added here. Contact the artist to enquire about this piece.</p>}
                 </button>
               ))}
@@ -110,8 +106,8 @@ export default function Home() {
             <div className="artwork-grid">
               {allArtworks.filter(isPencilWork).slice(0, showAllWorks ? undefined : 2).map((work) => (
                 <button className={`artwork-card artwork-${work.shape} artwork-${work.id}`} key={work.id} onClick={() => setActiveWork(activeWork === work.id ? null : work.id)} aria-expanded={activeWork === work.id}>
-                  <div className="artwork-image-wrap"><img src={work.image} alt={`${work.title} — original artwork by Peterkin`} loading="lazy" /><span className="artwork-view">{activeWork === work.id ? "CLOSE −" : "VIEW +"}</span></div>
-                  <div className="artwork-meta"><div><span className="work-number">{work.id} / {work.category}</span><h3>{work.title}</h3></div><span className="work-year">{work.year}</span></div>
+                  <div className="artwork-image-wrap"><img src={work.image} alt={`${work.title} — original artwork by Peterkin`} loading="lazy" /></div>
+                  <div className="artwork-meta"><div><span className="work-number">{work.id} / {work.category}</span><h3>{work.title}</h3></div><div className="artwork-meta-side"><span className="work-year">{work.year}</span><span className="artwork-view-label">{activeWork === work.id ? "CLOSE −" : "VIEW +"}</span></div></div>
                   {activeWork === work.id && <p className="artwork-detail">Artwork details and availability can be added here. Contact the artist to enquire about this piece.</p>}
                 </button>
               ))}
