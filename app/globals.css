@@ -285,3 +285,27 @@ h2{font-size:clamp(46px,6vw,82px);font-weight:500;letter-spacing:-.075em;line-he
     padding:4px;
   }
 }
+
+
+/* Tighten the frame to the visible artwork itself.
+   A small controlled zoom trims the blank/mat margins embedded in supplied photos. */
+.artwork-category .artwork-image-wrap,
+.artwork-category .artwork-landscape .artwork-image-wrap{
+  padding:2px;
+  overflow:hidden;
+  background:linear-gradient(135deg,#d4b77e 0%,#80603c 24%,#c4a16a 52%,#70502f 78%,#d4b77e 100%);
+  border:1px solid rgba(91,66,38,.7);
+  box-shadow:0 2px 6px rgba(30,23,15,.1),inset 0 0 0 1px rgba(255,241,210,.35);
+}
+.artwork-category .artwork-image-wrap img{
+  width:100%;
+  height:auto;
+  display:block;
+  object-fit:cover;
+  object-position:center;
+  transform:scale(1.16);
+  transform-origin:center;
+}
+.artwork-category .artwork-card:hover .artwork-image-wrap img{
+  transform:scale(1.16);
+}
