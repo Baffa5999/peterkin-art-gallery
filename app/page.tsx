@@ -12,6 +12,18 @@ const artworks = [
   { id: "06", title: "A Gentle Presence", category: "Pencil · Portrait", year: "2026", image: "https://github.com/user-attachments/assets/1b4ac2e8-625e-4b79-8605-180dbea821db", shape: "portrait" }
 ];
 
+const additionalArtworks = [
+  { id: "07", title: "Patterned Heritage", category: "Abstract · Geometric Painting", year: "2026", image: "https://github.com/user-attachments/assets/9a0cfbe0-4559-4e17-bc63-1ef38e016a67", shape: "landscape" },
+  { id: "08", title: "Movement in Blue", category: "Figurative · Expressive Painting", year: "2026", image: "https://github.com/user-attachments/assets/71d3348f-9185-4a4b-bb34-4ba3648a6d64", shape: "portrait" },
+  { id: "09", title: "African Muse", category: "Contemporary · Portrait Painting", year: "2026", image: "https://github.com/user-attachments/assets/7a891a7b-2453-40b0-9595-df001c734420", shape: "landscape" },
+  { id: "10", title: "Heron by the Water", category: "Nature · Wildlife Painting", year: "2026", image: "https://github.com/user-attachments/assets/4c6549ba-6372-4bc6-89c4-9853eca89af1", shape: "portrait" },
+  { id: "11", title: "The Elder", category: "Pencil & Graphite · Portrait", year: "2026", image: "https://github.com/user-attachments/assets/28e3d6be-fa4b-41f5-b583-7041a9bb812d", shape: "portrait" },
+  { id: "12", title: "Quiet Confidence", category: "Pencil & Graphite · Portrait", year: "2026", image: "https://github.com/user-attachments/assets/4d5dc985-ebc8-4a02-9280-2cdcf41ecccb", shape: "portrait" }
+];
+
+const allArtworks = [...artworks, ...additionalArtworks];
+const isPencilWork = (work: typeof allArtworks[number]) => /pencil|graphite/i.test(work.category);
+
 const collections = [
   { number: "01", title: "Portraits", note: "Faces, feeling & identity" },
   { number: "02", title: "Abstract", note: "Ideas beyond the visible" },
@@ -21,6 +33,7 @@ const collections = [
 export default function Home() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [activeWork, setActiveWork] = useState<string | null>(null);
+  const [showAllWorks, setShowAllWorks] = useState(false);
 
   const closeMenu = () => setMenuOpen(false);
 
@@ -79,14 +92,37 @@ export default function Home() {
           <div><p className="eyebrow">A CLOSER LOOK · 001</p><h2>Selected <em>works.</em></h2></div>
           <a className="text-link" href="#contact">Enquire about an artwork <ArrowUpRight size={16} /></a>
         </div>
-        <div className="artwork-grid">
-          {artworks.map((work, index) => (
-            <button className={`artwork-card artwork-${work.shape}`} key={work.id} onClick={() => setActiveWork(activeWork === work.id ? null : work.id)} aria-expanded={activeWork === work.id}>
-              <div className="artwork-image-wrap"><img src={work.image} alt={`${work.title} — original artwork by Peterkin`} loading="lazy" /><span className="artwork-view">{activeWork === work.id ? "CLOSE −" : "VIEW +"} </span></div>
-              <div className="artwork-meta"><div><span className="work-number">{work.id} / {work.category}</span><h3>{work.title}</h3></div><span className="work-year">{work.year}</span></div>
-              {activeWork === work.id && <p className="artwork-detail">Artwork details and availability can be added here. Contact the artist to enquire about this piece.</p>}
-            </button>
-          ))}
+        <div className="artwork-collections">
+          <section className="artwork-category" aria-labelledby="paintings-heading">
+            <div className="artwork-category-heading"><div><p className="eyebrow">COLOUR · FORM · EXPRESSION</p><h3 id="paintings-heading">Paintings</h3></div><span>{allArtworks.filter((work) => !isPencilWork(work)).length.toString().padStart(2, "0")} WORKS</span></div>
+            <div className="artwork-grid">
+              {allArtworks.filter((work) => !isPencilWork(work)).slice(0, showAllWorks ? undefined : 4).map((work) => (
+                <button className={`artwork-card artwork-${work.shape}`} key={work.id} onClick={() => setActiveWork(activeWork === work.id ? null : work.id)} aria-expanded={activeWork === work.id}>
+                  <div className="artwork-image-wrap"><img src={work.image} alt={`${work.title} — original artwork by Peterkin`} loading="lazy" /><span className="artwork-view">{activeWork === work.id ? "CLOSE −" : "VIEW +"}</span></div>
+                  <div className="artwork-meta"><div><span className="work-number">{work.id} / {work.category}</span><h3>{work.title}</h3></div><span className="work-year">{work.year}</span></div>
+                  {activeWork === work.id && <p className="artwork-detail">Artwork details and availability can be added here. Contact the artist to enquire about this piece.</p>}
+                </button>
+              ))}
+            </div>
+          </section>
+          <section className="artwork-category" aria-labelledby="pencil-heading">
+            <div className="artwork-category-heading"><div><p className="eyebrow">LINE · DETAIL · CHARACTER</p><h3 id="pencil-heading">Pencil &amp; Graphite</h3></div><span>{allArtworks.filter(isPencilWork).length.toString().padStart(2, "0")} WORKS</span></div>
+            <div className="artwork-grid">
+              {allArtworks.filter(isPencilWork).slice(0, showAllWorks ? undefined : 2).map((work) => (
+                <button className={`artwork-card artwork-${work.shape}`} key={work.id} onClick={() => setActiveWork(activeWork === work.id ? null : work.id)} aria-expanded={activeWork === work.id}>
+                  <div className="artwork-image-wrap"><img src={work.image} alt={`${work.title} — original artwork by Peterkin`} loading="lazy" /><span className="artwork-view">{activeWork === work.id ? "CLOSE −" : "VIEW +"}</span></div>
+                  <div className="artwork-meta"><div><span className="work-number">{work.id} / {work.category}</span><h3>{work.title}</h3></div><span className="work-year">{work.year}</span></div>
+                  {activeWork === work.id && <p className="artwork-detail">Artwork details and availability can be added here. Contact the artist to enquire about this piece.</p>}
+                </button>
+              ))}
+            </div>
+          </section>
+        </div>
+        <div className="artwork-more-wrap">
+          <button className="artwork-more-button" type="button" onClick={() => setShowAllWorks(!showAllWorks)} aria-expanded={showAllWorks}>
+            {showAllWorks ? "Show selected works" : "View all works"} <ArrowRight size={16} />
+          </button>
+          <span>{showAllWorks ? "SHOWING THE COMPLETE COLLECTION" : "A SELECTION FROM THE COMPLETE COLLECTION"}</span>
         </div>
       </section>
 
@@ -101,7 +137,7 @@ export default function Home() {
       </section>
 
       <section className="artist-section section-pad" id="artist">
-        <div className="artist-image"><img src="https://github.com/user-attachments/assets/27e38bdf-314e-4239-bf57-ea85cd1f288a" alt="Portrait of the artist Peterkin" loading="lazy" /><span>THE ARTIST’S WORLD — 003</span></div>
+        <div className="artist-image"><img src="https://github.com/user-attachments/assets/07f93142-7fc9-4111-80f9-390feaf390d7" alt="Portrait of the artist Peterkin" loading="lazy" /><span>THE ARTIST’S WORLD — 003</span></div>
         <div className="artist-copy"><p className="eyebrow">BEHIND THE CANVAS</p><h2>Curiosity is<br />the <em>starting point.</em></h2><p>Peterkin Art is a space for creative exploration — bringing different styles, subjects and approaches together. Every work is an invitation to pause, look closer and discover a new perspective.</p><a href="#contact" className="text-link">Get to know the artist <ArrowUpRight size={16} /></a></div>
       </section>
 
