@@ -899,3 +899,69 @@ h2{font-size:clamp(46px,6vw,82px);font-weight:500;letter-spacing:-.075em;line-he
   .hero-gallery .hero-room-art-feature{left:67%!important;width:20%!important;height:29%!important}
   .hero-gallery .hero-gallery-content{top:48%!important}
 }
+
+
+/* Three-piece hero gallery: smaller frames and a higher title */
+.hero-gallery .hero-room-art-right{
+  display:block!important;
+  right:8%!important;
+  left:auto!important;
+  top:30%!important;
+  width:12%!important;
+  height:27%!important;
+  padding:6px!important;
+  transform:perspective(800px) rotateY(-7deg) rotate(2deg)!important;
+}
+.hero-gallery .hero-room-art-left{
+  left:52%!important;
+  top:26%!important;
+  width:12%!important;
+  height:27%!important;
+  padding:6px!important;
+  transform:perspective(900px) rotateY(6deg) rotate(-2deg)!important;
+}
+.hero-gallery .hero-room-art-feature{
+  left:67%!important;
+  top:18%!important;
+  width:15%!important;
+  height:34%!important;
+  padding:7px!important;
+  transform:perspective(900px) rotateY(-2deg)!important;
+}
+@media(max-width:650px){
+  .hero-gallery .hero-room-art-left{
+    left:18%!important;
+    top:18%!important;
+    width:17%!important;
+    height:23%!important;
+    padding:5px!important;
+    transform:rotate(-3deg)!important;
+  }
+  .hero-gallery .hero-room-art-feature{
+    left:42%!important;
+    top:13%!important;
+    width:18%!important;
+    height:27%!important;
+    padding:5px!important;
+    transform:rotate(1deg)!important;
+  }
+  .hero-gallery .hero-room-art-right{
+    display:block!important;
+    left:68%!important;
+    right:auto!important;
+    top:19%!important;
+    width:17%!important;
+    height:23%!important;
+    padding:5px!important;
+    transform:rotate(3deg)!important;
+  }
+  .hero-gallery .hero-gallery-content{
+    top:45%!important;
+  }
+}
+@media(max-width:380px){
+  .hero-gallery .hero-room-art-left{left:16%!important;width:17%!important;height:22%!important}
+  .hero-gallery .hero-room-art-feature{left:41%!important;width:18%!important;height:26%!important}
+  .hero-gallery .hero-room-art-right{left:67%!important;width:17%!important;height:22%!important}
+  .hero-gallery .hero-gallery-content{top:44%!important}
+}
