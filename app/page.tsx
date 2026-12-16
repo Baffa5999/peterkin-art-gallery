@@ -78,9 +78,6 @@ export default function Home() {
           <div className="hero-room-wall"></div>
           <div className="hero-room-floor"></div>
           <div className="hero-room-light"></div>
-          <div className="hero-room-art hero-room-art-left"><img src={artworks[0].image} alt="" /></div>
-          <div className="hero-room-art hero-room-art-feature"><img src={additionalArtworks[2].image} alt="" /></div>
-          <div className="hero-room-art hero-room-art-right"><img src={issueEightArtworks[8].image} alt="" /></div>
           <div className="hero-room-sculpture"></div>
           <div className="hero-room-plinth"></div>
           <div className="hero-room-bench"></div>
