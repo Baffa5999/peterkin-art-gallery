@@ -2,7 +2,6 @@
 
 import { useState } from "react";
 import { ArrowDown, ArrowRight, ArrowUpRight, Menu, X, Instagram, Mail } from "lucide-react";
-import GalleryScene from "@/components/GalleryScene";
 
 const artworks = [
   { id: "01", title: "Lagos in Motion", category: "Cityscape · Painting", year: "2026", image: "https://github.com/user-attachments/assets/c9fd4c64-4a2c-4a51-98f9-df22c9eb4480", shape: "landscape" },
@@ -39,22 +38,33 @@ export default function Home() {
         <button className="menu-toggle" onClick={() => setMenuOpen(!menuOpen)} aria-label={menuOpen ? "Close menu" : "Open menu"}>{menuOpen ? <X /> : <Menu />}</button>
       </header>
 
-      <section className="hero" id="home">
-        <div className="hero-copy">
-          <p className="eyebrow"><span className="eyebrow-dot" /> INDEPENDENT VISUAL ARTIST <span className="eyebrow-line" /></p>
-          <h1>Art is a way<br />of <em>seeing.</em></h1>
-          <div className="hero-bottom">
-            <p className="hero-intro">A growing world of paintings, ideas and visual stories. Made to be felt, explored and lived with.</p>
-            <a href="#work" className="circle-link" aria-label="Explore selected work"><ArrowDown size={19} /></a>
+      <section className="hero-gallery" id="home">
+        <div className="gallery-architecture" aria-hidden="true">
+          <div className="gallery-ceiling"></div>
+          <div className="gallery-back-wall"></div>
+          <div className="gallery-floor"></div>
+          <div className="gallery-light gallery-light-one"></div>
+          <div className="gallery-light gallery-light-two"></div>
+          <div className="gallery-art-frame gallery-art-left"><img src={artworks[0].image} alt="" /></div>
+          <div className="gallery-art-frame gallery-art-feature"><img src={artworks[1].image} alt="" /></div>
+          <div className="gallery-art-frame gallery-art-right"><img src={artworks[3].image} alt="" /></div>
+          <div className="gallery-art-frame gallery-art-small"><img src={artworks[2].image} alt="" /></div>
+          <div className="gallery-sculpture"><span></span></div>
+          <div className="gallery-bench"></div>
+        </div>
+        <div className="hero-gallery-shade"></div>
+        <div className="hero-gallery-content">
+          <p className="hero-gallery-kicker"><span></span> WELCOME TO</p>
+          <h1>Peterkin<br /><em>Art.</em></h1>
+          <p className="hero-gallery-tagline">Where art speaks beyond words.</p>
+          <p className="hero-gallery-intro">A celebration of creativity, emotion and the beauty of life through paint.</p>
+          <div className="hero-gallery-actions">
+            <a href="#work" className="hero-gallery-primary">Enter Gallery <ArrowUpRight size={16} /></a>
+            <a href="#work" className="hero-gallery-secondary"><span>↓</span> Explore the collection</a>
           </div>
-          <div className="hero-index"><span>01 / 04</span><span>ART WITHOUT BOUNDARIES</span></div>
         </div>
-        <div className="hero-art" aria-label="Interactive three-dimensional gallery preview">
-          <div className="hero-art-label"><span>THE OPEN GALLERY</span><span>MOVE TO EXPLORE ↗</span></div>
-          <GalleryScene />
-          <div className="hero-art-caption"><span>AN EVER-EVOLVING COLLECTION</span><span>FIG. 001 — THE GALLERY</span></div>
-        </div>
-        <div className="hero-side-note">A WORLD OF ART, OPEN TO EVERYONE</div>
+        <div className="hero-gallery-topline"><span>PETERKIN ART / INDEPENDENT VISUAL ARTIST</span><span>EST. 2026</span></div>
+        <div className="hero-gallery-bottomline"><span>PAINT · INSPIRE · ILLUMINATE</span><a href="#work">SCROLL TO EXPLORE ↓</a><span>LAGOS, NIGERIA</span></div>
       </section>
 
       <section className="intro-strip">
