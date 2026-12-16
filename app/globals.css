@@ -236,3 +236,52 @@ h2{font-size:clamp(46px,6vw,82px);font-weight:500;letter-spacing:-.075em;line-he
   object-fit:contain;
   object-position:center;
 }
+
+
+/* Tight artwork presentation: natural image ratio with a slim gallery frame */
+.artwork-category .artwork-image-wrap,
+.artwork-category .artwork-landscape .artwork-image-wrap{
+  height:auto;
+  min-height:0;
+  margin-top:0;
+  padding:5px;
+  overflow:hidden;
+  display:block;
+  background:linear-gradient(135deg,#d4b77e 0%,#80603c 24%,#c4a16a 52%,#70502f 78%,#d4b77e 100%);
+  border:1px solid rgba(91,66,38,.55);
+  box-shadow:0 3px 10px rgba(30,23,15,.12),inset 0 0 0 1px rgba(255,241,210,.48);
+}
+.artwork-category .artwork-image-wrap img{
+  display:block;
+  width:100%;
+  height:auto;
+  max-height:none;
+  object-fit:unset;
+  object-position:center;
+  background:transparent;
+  filter:none;
+  transform:none;
+  transition:filter .35s ease;
+}
+.artwork-category .artwork-card:hover .artwork-image-wrap img{
+  transform:none;
+  filter:saturate(1.04);
+}
+.artwork-category .artwork-view{
+  right:12px;
+  bottom:12px;
+  box-shadow:0 1px 8px rgba(0,0,0,.12);
+}
+/* Keep portrait and landscape works at their own natural proportions on every screen */
+@media(max-width:900px){
+  .artwork-category .artwork-image-wrap,
+  .artwork-category .artwork-landscape .artwork-image-wrap{height:auto}
+}
+@media(max-width:650px){
+  .artwork-category .artwork-image-wrap,
+  .artwork-category .artwork-landscape .artwork-image-wrap{
+    height:auto;
+    min-height:0;
+    padding:4px;
+  }
+}
