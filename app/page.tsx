@@ -68,25 +68,28 @@ export default function Home() {
           <a className="gallery-header-cta" href="#work">Explore Gallery <ArrowUpRight size={13}/></a>
           <button className="gallery-menu-toggle" onClick={() => setMenuOpen(!menuOpen)} aria-label={menuOpen ? "Close menu" : "Open menu"}>{menuOpen ? <X/> : <Menu/>}</button>
         </header>
-        <div className="hero-art-stage" aria-label="Selected paintings by Peterkin">
-          <div className="hero-art-main">
-            <img src={additionalArtworks[2].image} alt="African Muse, a vivid portrait painting by Peterkin" />
-            <span className="hero-art-caption">01 / AFRICAN MUSE</span>
-          </div>
-          <div className="hero-art-side">
-            <img src={artworks[0].image} alt="Lagos in Motion, an expressive cityscape painting by Peterkin" />
-            <span className="hero-art-caption">02 / LAGOS IN MOTION</span>
-          </div>
-          <span className="hero-art-index">SELECTED WORKS · 2026</span>
+        <div className="hero-room" aria-hidden="true">
+          <div className="hero-room-ceiling"></div>
+          <div className="hero-room-window"><span></span><span></span><span></span></div>
+          <div className="hero-room-wall"></div>
+          <div className="hero-room-floor"></div>
+          <div className="hero-room-light"></div>
+          <div className="hero-room-art hero-room-art-left"><img src={artworks[0].image} alt="" /></div>
+          <div className="hero-room-art hero-room-art-feature"><img src={additionalArtworks[2].image} alt="" /></div>
+          <div className="hero-room-art hero-room-art-right"><img src={issueEightArtworks[8].image} alt="" /></div>
+          <div className="hero-room-sculpture"></div>
+          <div className="hero-room-plinth"></div>
+          <div className="hero-room-bench"></div>
         </div>
+        <div className="hero-gallery-shade"></div>
         <div className="hero-gallery-content">
-          <p className="hero-gallery-kicker"><span></span> AN ARTIST’S PRACTICE</p>
-          <h1>Feeling<br />takes <em>form.</em></h1>
-          <p className="hero-gallery-tagline">A world seen through Peterkin.</p>
-          <p className="hero-gallery-intro">Paintings, portraits and experiments made to make you look twice.</p>
+          <p className="hero-gallery-kicker">WELCOME TO</p>
+          <h1>Peterkin<br /><em>Art</em></h1>
+          <p className="hero-gallery-tagline">Where Art Speaks Beyond Words</p>
+          <p className="hero-gallery-intro">A celebration of creativity, emotion and the beauty of life through paint.</p>
           <div className="hero-gallery-actions">
-            <a href="#work" className="hero-gallery-primary">Explore the work <ArrowUpRight size={16} /></a>
-            <a href="#artist" className="hero-gallery-secondary">Meet the artist <ArrowRight size={15} /></a>
+            <a href="#work" className="hero-gallery-primary">Enter Gallery <ArrowUpRight size={16} /></a>
+            <a href="#artist" className="hero-gallery-secondary"><span><ArrowRight size={13}/></span> Watch Vision</a>
           </div>
         </div>
         <div className="hero-gallery-bottomline"><span>PAINT · INSPIRE · ILLUMINATE</span><a href="#work">SCROLL TO EXPLORE ↓</a><a href="https://instagram.com" target="_blank" rel="noreferrer" aria-label="Follow Peterkin Art on Instagram"><Instagram size={13} aria-hidden="true" /> INSTAGRAM</a><span>LAGOS, NIGERIA</span></div>
