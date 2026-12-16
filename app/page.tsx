@@ -41,7 +41,7 @@ export default function Home() {
     <main>
       <section className="hero-gallery" id="home">
         <header className="gallery-header">
-          <a className="gallery-brand" href="#home" aria-label="Peterkin Art home"><img className="gallery-brand-logo" src="https://github.com/user-attachments/assets/dd1fb0a0-e84b-42a8-a897-9f59b3147f86" alt="Peterkin Art" /></a>
+          <a className="gallery-brand" href="#home" aria-label="Peterkin Art home"><span>Peterkin</span><small>ART GALLERY</small></a>
           <nav className={menuOpen ? "gallery-nav gallery-nav-open" : "gallery-nav"} aria-label="Main navigation">
             <a href="#home" onClick={closeMenu} className="active">Home</a>
             <a href="#work" onClick={closeMenu}>Artworks</a>
@@ -78,7 +78,7 @@ export default function Home() {
           </div>
         </div>
         
-        <div className="hero-gallery-bottomline"><span>PAINT · INSPIRE · ILLUMINATE</span><a href="#work">SCROLL TO EXPLORE ↓</a><span>LAGOS, NIGERIA</span></div>
+        <div className="hero-gallery-bottomline"><span>PAINT · INSPIRE · ILLUMINATE</span><a href="#work">SCROLL TO EXPLORE ↓</a><a href="https://instagram.com" target="_blank" rel="noreferrer" aria-label="Follow Peterkin Art on Instagram"><Instagram size={13} aria-hidden="true" /> INSTAGRAM</a><span>LAGOS, NIGERIA</span></div>
       </section>
 
       <section className="intro-strip">

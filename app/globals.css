@@ -117,7 +117,7 @@ h2{font-size:clamp(46px,6vw,82px);font-weight:500;letter-spacing:-.075em;line-he
 .hero-gallery-tagline{font-size:clamp(15px,1.6vw,21px)}
 .hero-gallery-intro{font-size:12px}
 .hero-gallery-bottomline{left:5.2%;right:5.2%;bottom:20px}
-.hero-gallery-bottomline a{display:none}
+.hero-gallery-bottomline a{display:inline-flex;align-items:center;gap:7px}
 .gallery-art-frame{filter:saturate(1.04)}
 .gallery-art-feature{left:54%;top:18%;width:21%;height:59%}
 .gallery-art-left{left:37%;top:34%;width:15%;height:34%}
@@ -193,8 +193,6 @@ h2{font-size:clamp(46px,6vw,82px);font-weight:500;letter-spacing:-.075em;line-he
  .artwork-more-button{width:100%;justify-content:space-between}
 }
 
-.gallery-brand-logo{display:block;width:104px;height:68px;object-fit:contain;object-position:center;background:#050403}
-@media(max-width:650px){.gallery-brand-logo{width:82px;height:58px}}
 
 
 /* Show complete artwork without cropping the edges */
