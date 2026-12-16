@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { ArrowDown, ArrowRight, ArrowUpRight, Menu, X, Instagram, Mail } from "lucide-react";
+import { ArrowDown, ArrowRight, ArrowUpRight, Menu, X, Instagram, Mail, MessageCircle, Phone } from "lucide-react";
 
 const artworks = [
   { id: "01", title: "Lagos in Motion", category: "Cityscape · Painting", year: "2026", image: "https://github.com/user-attachments/assets/c9fd4c64-4a2c-4a51-98f9-df22c9eb4480", shape: "landscape" },
@@ -140,13 +140,20 @@ export default function Home() {
       <section className="contact-section section-pad" id="contact">
         <p className="eyebrow">HAVE SOMETHING IN MIND? · 004</p>
         <h2>Let’s make room<br />for <em>art.</em></h2>
-        <div className="contact-bottom"><p>For artwork enquiries, commissions, collaborations or just to say hello.</p><a href="mailto:hello@peterkin.art" className="contact-button">Start a conversation <ArrowUpRight size={17} /></a></div>
+        <div className="contact-bottom">
+          <p>For artwork enquiries, commissions, collaborations or just to say hello.</p>
+          <div className="contact-actions">
+            <a href="https://wa.me/2348100112879?text=Hello%20Peterkin%2C%20I%27m%20interested%20in%20your%20artwork." className="contact-button whatsapp-contact" target="_blank" rel="noreferrer"><MessageCircle size={18} /> Chat on WhatsApp <ArrowUpRight size={17} /></a>
+            <a href="mailto:Peterkinpeter360@gmail.com" className="contact-detail"><Mail size={16} /> Peterkinpeter360@gmail.com</a>
+            <a href="tel:+2348100112879" className="contact-detail"><Phone size={16} /> 0810 011 2879</a>
+          </div>
+        </div>
       </section>
 
       <footer className="site-footer">
         <a className="wordmark footer-mark" href="#home">PETERKIN<span>®</span><small>ART</small></a>
         <p>© {new Date().getFullYear()} PETERKIN ART. MADE TO BE SEEN.</p>
-        <div className="footer-links"><a href="https://instagram.com" target="_blank" rel="noreferrer" aria-label="Instagram"><Instagram size={17} /></a><a href="mailto:hello@peterkin.art" aria-label="Email"><Mail size={17} /></a><a href="#home">BACK TO TOP ↑</a></div>
+        <div className="footer-links"><a href="https://instagram.com" target="_blank" rel="noreferrer" aria-label="Instagram"><Instagram size={17} /></a><a href="mailto:Peterkinpeter360@gmail.com" aria-label="Email Peterkin"><Mail size={17} /></a><a href="#home">BACK TO TOP ↑</a></div>
       </footer>
     </main>
   );

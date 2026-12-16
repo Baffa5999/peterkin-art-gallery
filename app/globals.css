@@ -486,3 +486,16 @@ h2{font-size:clamp(46px,6vw,82px);font-weight:500;letter-spacing:-.075em;line-he
   object-fit:cover;
   object-position:center;
 }
+
+
+/* Direct artist contact details */
+.contact-actions{display:flex;flex-direction:column;align-items:flex-start;gap:16px}
+.whatsapp-contact{background:#238b55;color:#fff;border-color:#238b55;gap:12px}
+.whatsapp-contact:hover{background:#176b40;color:#fff}
+.contact-detail{display:inline-flex;align-items:center;gap:10px;color:#d4d0c7;font-size:13px;transition:color .2s}
+.contact-detail:hover{color:#fff}
+@media(max-width:650px){
+ .contact-actions{width:100%;gap:18px}
+ .whatsapp-contact{width:100%;justify-content:center}
+ .contact-detail{font-size:12px}
+}
