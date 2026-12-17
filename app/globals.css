@@ -991,3 +991,18 @@ h2{font-size:clamp(46px,6vw,82px);font-weight:500;letter-spacing:-.075em;line-he
 @media(max-width:380px){
   .hero-gallery .hero-gallery-content{top:15%!important}
 }
+
+
+/* Shift the mobile hero copy closer to the left edge */
+@media(max-width:650px){
+  .hero-gallery .hero-gallery-content{
+    left:3%!important;
+    width:94%!important;
+  }
+}
+@media(max-width:380px){
+  .hero-gallery .hero-gallery-content{
+    left:3%!important;
+    width:94%!important;
+  }
+}
