@@ -143,7 +143,7 @@ export default function Home() {
             <div className="artwork-grid">
               {orderedPaintings.slice(0, showAllPaintings ? undefined : 4).map((work) => (
                 <button className={`artwork-card artwork-${work.shape} artwork-${work.id}`} key={work.id} onClick={() => setActiveWork(activeWork === work.id ? null : work.id)} aria-expanded={activeWork === work.id}>
-                  <div className="artwork-image-wrap"><img src={work.image} alt={`${work.title} — original artwork by Peterkin`} loading="lazy" /></div>
+                  <div className="artwork-image-wrap"><img className="artwork-photo" src={work.image} alt={`${work.title} — original artwork by Peterkin`} loading="lazy" /><img className="artwork-watermark" src="https://github.com/user-attachments/assets/dd1fb0a0-e84b-42a8-8979-6f59b3147f86" alt="" aria-hidden="true" /></div>
                   <div className="artwork-meta"><div><span className="work-number">{work.id} / {work.category}</span><h3>{work.title}</h3></div><div className="artwork-meta-side"><span className="work-year">{work.year}</span><span className="artwork-view-label">{activeWork === work.id ? "CLOSE −" : "VIEW +"}</span></div></div>
                   {activeWork === work.id && <div className="artwork-detail"><p>{work.description}</p><a href={`https://wa.me/2348100112879?text=${encodeURIComponent(`Hello Peterkin, I’m interested in ${work.title}. Please share its availability and details.`)}`} target="_blank" rel="noreferrer">Enquire about this artwork <ArrowUpRight size={14} /></a></div>}
                 </button>
@@ -163,7 +163,7 @@ export default function Home() {
             <div className="artwork-grid">
               {allArtworks.filter(isPencilWork).slice(0, showAllPencilWorks ? undefined : 2).map((work) => (
                 <button className={`artwork-card artwork-${work.shape} artwork-${work.id}`} key={work.id} onClick={() => setActiveWork(activeWork === work.id ? null : work.id)} aria-expanded={activeWork === work.id}>
-                  <div className="artwork-image-wrap"><img src={work.image} alt={`${work.title} — original artwork by Peterkin`} loading="lazy" /></div>
+                  <div className="artwork-image-wrap"><img className="artwork-photo" src={work.image} alt={`${work.title} — original artwork by Peterkin`} loading="lazy" /><img className="artwork-watermark" src="https://github.com/user-attachments/assets/dd1fb0a0-e84b-42a8-8979-6f59b3147f86" alt="" aria-hidden="true" /></div>
                   <div className="artwork-meta"><div><span className="work-number">{work.id} / {work.category}</span><h3>{work.title}</h3></div><div className="artwork-meta-side"><span className="work-year">{work.year}</span><span className="artwork-view-label">{activeWork === work.id ? "CLOSE −" : "VIEW +"}</span></div></div>
                   {activeWork === work.id && <div className="artwork-detail"><p>{work.description}</p><a href={`https://wa.me/2348100112879?text=${encodeURIComponent(`Hello Peterkin, I’m interested in ${work.title}. Please share its availability and details.`)}`} target="_blank" rel="noreferrer">Enquire about this artwork <ArrowUpRight size={14} /></a></div>}
                 </button>
