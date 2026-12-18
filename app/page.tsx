@@ -63,11 +63,12 @@ const issueTenArtworks = [
   { id: "46", title: "The Cap", category: "Pencil & Graphite · Portrait", year: "2026", image: "https://github.com/user-attachments/assets/d319f184-df65-439b-8255-37d2a42ae06f", shape: "portrait", description: "A close portrait study emphasizing facial structure, glasses and fabric texture." },
   { id: "47", title: "The Elder Statesman", category: "Pencil & Graphite · Portrait", year: "2026", image: "https://github.com/user-attachments/assets/e602623f-9b94-4123-9dcb-8028fbcab535", shape: "portrait", description: "A seated portrait study with careful attention to expression and traditional attire." },
   { id: "48", title: "The Quiet Observer", category: "Pencil & Graphite · Portrait", year: "2026", image: "https://github.com/user-attachments/assets/f88222db-5887-47d1-a7bc-d03b0ab5742c", shape: "portrait", description: "A framed graphite portrait capturing a quiet, contemplative presence." }
+  { id: "49", title: "The Singer Sewing Machine", category: "Still Life · Painting", year: "2026", image: "https://github.com/user-attachments/assets/3bd70eba-9be8-441c-a96e-079c6f4eeafa", shape: "portrait", description: "A colourful still-life study of a classic sewing machine, surrounded by the tools and textures of a working space." },
 ];
 
 const allArtworks = [...artworks, ...additionalArtworks, ...issueEightArtworks, ...issueTenArtworks];
 const isPencilWork = (work: typeof allArtworks[number]) => /pencil|graphite/i.test(work.category);
-const paintingDisplayOrder = ["04", "03", "07", "08", "09", "10", "18", "19", "21", "22", "24", "13", "01", "02", "25", "26", "33", "34", "36", "39", "41"];
+const paintingDisplayOrder = ["04", "03", "07", "08", "09", "10", "18", "19", "21", "22", "24", "13", "01", "02", "25", "26", "33", "34", "36", "39", "41", "49"];
 const orderedPaintings = allArtworks
   .filter((work) => !isPencilWork(work))
   .sort((a, b) => paintingDisplayOrder.indexOf(a.id) - paintingDisplayOrder.indexOf(b.id));
