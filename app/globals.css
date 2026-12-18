@@ -1006,3 +1006,74 @@ h2{font-size:clamp(46px,6vw,82px);font-weight:500;letter-spacing:-.075em;line-he
     width:94%!important;
   }
 }
+
+
+/* Readability refinement: clearer type sizes across the gallery */
+.work-number,.work-year{font-size:11px!important;line-height:1.5!important}
+.artwork-meta h3{font-size:clamp(20px,1.65vw,23px)!important;line-height:1.3!important}
+.artwork-detail{font-size:14px!important;line-height:1.8!important}
+.artwork-category-heading .eyebrow{font-size:11px!important}
+.artwork-category-heading h3{font-size:clamp(27px,2.5vw,34px)!important}
+.artwork-category-heading>span{font-size:10px!important}
+.artwork-more-button{font-size:13px!important}
+.artwork-more-wrap>span{font-size:10px!important}
+.section-heading .text-link{font-size:13px!important}
+.artist-copy>p:not(.eyebrow){font-size:15px!important;line-height:1.9!important}
+.heading-note{font-size:14px!important;line-height:1.85!important}
+.collection-row p{font-size:13px!important;line-height:1.65!important}
+.contact-bottom p{font-size:14px!important;line-height:1.85!important}
+.gallery-nav a{font-size:12px!important}
+.gallery-header-cta{font-size:12px!important}
+.hero-gallery-intro{font-size:14px!important;line-height:1.85!important}
+.hero-gallery-tagline{font-size:clamp(17px,1.7vw,21px)!important}
+.hero-gallery-kicker{font-size:10px!important}
+.hero-gallery-primary,.hero-gallery-secondary{font-size:12px!important}
+.hero-gallery-bottomline{font-size:9px!important}
+.site-footer>p,.footer-links a{font-size:10px!important}
+@media(max-width:650px){
+  .work-number,.work-year{font-size:11px!important}
+  .artwork-meta h3{font-size:22px!important}
+  .artwork-detail{font-size:14px!important}
+  .artwork-category-heading .eyebrow{font-size:10px!important}
+  .artwork-category-heading h3{font-size:28px!important}
+  .artwork-category-heading>span{font-size:10px!important}
+  .artwork-more-button{font-size:14px!important}
+  .section-heading .text-link{font-size:13px!important}
+  .artist-copy>p:not(.eyebrow){font-size:15px!important}
+  .heading-note,.collection-row p{font-size:14px!important}
+  .gallery-nav a{font-size:15px!important}
+  .gallery-header-cta{font-size:12px!important}
+  .hero-gallery-intro{font-size:14px!important;max-width:290px!important}
+  .hero-gallery-tagline{font-size:18px!important}
+  .hero-gallery-kicker{font-size:9px!important}
+  .hero-gallery-primary,.hero-gallery-secondary{font-size:12px!important}
+  .hero-gallery-bottomline{font-size:8px!important}
+}
+
+/* Small Peterkin logo watermark on every artwork, anchored bottom-right */
+.artwork-image-wrap{isolation:isolate}
+.artwork-image-wrap .artwork-photo{position:relative;z-index:0}
+.artwork-image-wrap .artwork-watermark{
+  position:absolute!important;
+  z-index:2!important;
+  right:12px!important;
+  bottom:12px!important;
+  width:clamp(34px,5vw,54px)!important;
+  height:auto!important;
+  max-height:42px!important;
+  object-fit:contain!important;
+  opacity:.78!important;
+  filter:drop-shadow(0 1px 4px rgba(0,0,0,.65))!important;
+  transform:none!important;
+  transition:none!important;
+  pointer-events:none!important;
+}
+.artwork-card:hover .artwork-watermark{transform:none!important}
+@media(max-width:650px){
+  .artwork-image-wrap .artwork-watermark{
+    width:42px!important;
+    max-height:34px!important;
+    right:10px!important;
+    bottom:10px!important;
+  }
+}
