@@ -1077,3 +1077,70 @@ h2{font-size:clamp(46px,6vw,82px);font-weight:500;letter-spacing:-.075em;line-he
     bottom:10px!important;
   }
 }
+
+
+/* High-contrast small text pass — tuned for phone screens */
+:root{
+  --muted:#625f57;
+}
+.eyebrow,
+.intro-strip>span,
+.work-number,
+.work-year,
+.artwork-category-heading>span,
+.artwork-more-wrap>span,
+.heading-note,
+.collection-row>span,
+.collection-row p,
+.artist-copy>p:not(.eyebrow),
+.contact-bottom p,
+.site-footer>p,
+.footer-links a{
+  color:#625f57!important;
+}
+.eyebrow{
+  font-size:12px!important;
+  line-height:1.6!important;
+  letter-spacing:1.35px!important;
+}
+.intro-strip>span{
+  font-size:11px!important;
+  line-height:1.7!important;
+  letter-spacing:1.15px!important;
+}
+.work-number,.work-year{
+  font-size:12px!important;
+  line-height:1.6!important;
+  letter-spacing:.55px!important;
+}
+.artwork-category-heading>span,
+.artwork-more-wrap>span{
+  font-size:11px!important;
+  line-height:1.6!important;
+  letter-spacing:.8px!important;
+}
+.collection-row>span,
+.footer-links a,.site-footer>p{
+  font-size:11px!important;
+  line-height:1.6!important;
+}
+@media(max-width:650px){
+  .eyebrow{
+    font-size:12px!important;
+    letter-spacing:1.15px!important;
+  }
+  .intro-strip>span{
+    font-size:11px!important;
+    letter-spacing:.9px!important;
+  }
+  .work-number,.work-year{
+    font-size:12px!important;
+  }
+  .artwork-category-heading>span,
+  .artwork-more-wrap>span{
+    font-size:11px!important;
+  }
+  .collection-row>span,.footer-links a,.site-footer>p{
+    font-size:11px!important;
+  }
+}
