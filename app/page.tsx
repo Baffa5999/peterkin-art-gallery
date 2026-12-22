@@ -1,8 +1,11 @@
 "use client";
 
 import { useState } from "react";
+import dynamic from "next/dynamic";
 import { ArrowDown, ArrowRight, ArrowUpRight, Menu, X, Instagram, Mail, MessageCircle, Phone } from "lucide-react";
 
+
+const GalleryScene = dynamic(() => import("../components/GalleryScene"), { ssr: false });
 
 const artworks = [
   { id: "01", title: "Lagos in Motion", category: "Cityscape · Painting", year: "2026", image: "https://github.com/user-attachments/assets/c9fd4c64-4a2c-4a51-98f9-df22c9eb4480", shape: "landscape", description: "A lively portrait of Lagos life, where yellow buses, busy streets and everyday encounters capture the city’s endless energy." },
@@ -92,7 +95,7 @@ export default function Home() {
     <main>
       <section className="hero-gallery" id="home">
         <header className="gallery-header">
-          <a className="gallery-brand" href="#home" aria-label="Peterkin Art home"><span className="brand-script">Peterkin <em>Art</em></span><small>Paint • Inspire • Illuminate</small></a>
+          <a className="gallery-brand" href="#home" aria-label="Peterkin Art home"><img className="gallery-brand-logo" src="https://github.com/user-attachments/assets/dd1fb0a0-e84b-42a8-8979-6f59b3147f86" alt="Peterkin Art logo" /></a>
           <nav className={menuOpen ? "gallery-nav gallery-nav-open" : "gallery-nav"} aria-label="Main navigation">
             <a href="#home" onClick={closeMenu} className="active">Home</a>
             <a href="#work" onClick={closeMenu}>Artworks</a>
@@ -110,16 +113,16 @@ export default function Home() {
           <div className="hero-room-floor"></div>
           <div className="hero-room-light"></div>
           <div className="hero-room-art hero-room-art-left"><img src={artworks[3].image} alt="" /></div>
-          <div className="hero-room-art hero-room-art-feature"><img src={artworks[2].image} alt="" /></div>
-          <div className="hero-room-art hero-room-art-right"><img src={issueEightArtworks[0].image} alt="" /></div>
+          <div className="hero-room-art hero-room-art-feature"><img src={issueEightArtworks[0].image} alt="" /></div>
           <div className="hero-room-sculpture"></div>
           <div className="hero-room-plinth"></div>
           <div className="hero-room-bench"></div>
         </div>
+        <GalleryScene />
         <div className="hero-gallery-shade"></div>
         <div className="hero-gallery-content">
           <p className="hero-gallery-kicker">WELCOME TO</p>
-          <h1>Peterkin<br /><em>Art</em><span className="hero-brush-stroke" aria-hidden="true"></span></h1>
+          <h1>Peterkin<br /><em>Art</em></h1>
           <p className="hero-gallery-tagline">Where Art Speaks Beyond Words</p>
           <p className="hero-gallery-intro">A celebration of creativity, emotion and the beauty of life through paint.</p>
           <div className="hero-gallery-actions">
@@ -127,8 +130,7 @@ export default function Home() {
             <a href="#artist" className="hero-gallery-secondary"><span><ArrowRight size={13}/></span> Watch Vision</a>
           </div>
         </div>
-        <div className="hero-mobile-artworks" aria-label="Featured original artworks"><div className="mobile-art-frame mobile-art-left"><img src={artworks[3].image} alt="The Musician, original artwork by Peterkin" /></div><div className="mobile-art-frame mobile-art-centre"><img src={artworks[2].image} alt="A Wall of Stories, original artwork by Peterkin" /></div><div className="mobile-art-frame mobile-art-right"><img src={issueEightArtworks[0].image} alt="Mother and Child, original artwork by Peterkin" /></div></div>
-        <div className="hero-gallery-bottomline"><span>PAINT · INSPIRE · ILLUMINATE</span><a href="#work">SCROLL TO EXPLORE ↓</a><a className="hero-contact-icon" href="mailto:Peterkinpeter360@gmail.com" aria-label="Email Peterkin"><Mail size={15} aria-hidden="true" /></a><span>LAGOS, NIGERIA</span></div>
+        <div className="hero-gallery-bottomline"><span>PAINT · INSPIRE · ILLUMINATE</span><a href="#work">SCROLL TO EXPLORE ↓</a><a href="https://instagram.com" target="_blank" rel="noreferrer" aria-label="Follow Peterkin Art on Instagram"><Instagram size={13} aria-hidden="true" /> INSTAGRAM</a><span>LAGOS, NIGERIA</span></div>
       </section>
 
       <section className="intro-strip">
