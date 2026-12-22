@@ -1304,3 +1304,45 @@ h2{font-size:clamp(46px,6vw,82px);font-weight:500;letter-spacing:-.075em;line-he
 @media(max-width:650px){
   .hero-gallery .hero-gallery-shade{background:linear-gradient(90deg,rgba(8,6,4,.78),rgba(8,6,4,.46) 50%,rgba(8,6,4,.17)),linear-gradient(0deg,rgba(8,6,4,.8),rgba(8,6,4,.18) 48%,rgba(8,6,4,.4))!important}
 }
+
+
+/* Final mobile alignment and darker non-hero typography */
+@media(max-width:650px){
+  .hero-gallery .hero-gallery-content{
+    left:2%!important;
+    width:96%!important;
+    right:auto!important;
+  }
+}
+@media(min-width:651px){
+  .hero-gallery .hero-gallery-content{
+    left:3%!important;
+  }
+}
+
+/* Keep the cinematic hero palette; make the rest of the site's text near-black. */
+:root{--muted:#171614!important}
+.intro-strip>span,
+.work-section .eyebrow,
+.work-number,
+.work-year,
+.artwork-category-heading>span,
+.artwork-more-wrap>span,
+.artwork-detail,
+.heading-note,
+.collection-row>span,
+.collection-row p,
+.artist-copy .eyebrow,
+.artist-copy>p:not(.eyebrow),
+.artist-copy .text-link,
+.site-footer>p,
+.footer-links a{
+  color:#171614!important;
+}
+.artwork-meta h3,
+.artwork-category-heading h3,
+.collection-row h3,
+.intro-strip p,
+.section-heading .text-link{
+  color:#111!important;
+}
