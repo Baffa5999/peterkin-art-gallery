@@ -1,11 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import dynamic from "next/dynamic";
 import { ArrowDown, ArrowRight, ArrowUpRight, Menu, X, Instagram, Mail, MessageCircle, Phone } from "lucide-react";
 
-
-const GalleryScene = dynamic(() => import("../components/GalleryScene"), { ssr: false });
 
 const artworks = [
   { id: "01", title: "Lagos in Motion", category: "Cityscape · Painting", year: "2026", image: "https://github.com/user-attachments/assets/c9fd4c64-4a2c-4a51-98f9-df22c9eb4480", shape: "landscape", description: "A lively portrait of Lagos life, where yellow buses, busy streets and everyday encounters capture the city’s endless energy." },
@@ -118,7 +115,6 @@ export default function Home() {
           <div className="hero-room-plinth"></div>
           <div className="hero-room-bench"></div>
         </div>
-        <GalleryScene />
         <div className="hero-gallery-shade"></div>
         <div className="hero-gallery-content">
           <p className="hero-gallery-kicker">WELCOME TO</p>
